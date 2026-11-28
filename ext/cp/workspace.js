@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -47,7 +48,8 @@ function solutionOf(file) {
   if (!lang) return undefined;
   const dir = path.dirname(file);
   const name = path.basename(file, path.extname(file));
-  return { file, dir, name, lang, outDir: path.join(dir, '.build', name) };
+  const build = /^[\x20-\x7e]*$/.test(name) ? name : crypto.createHash('sha1').update(name.normalize('NFC')).digest('hex').slice(0, 8);
+  return { file, dir, name, lang, outDir: path.join(dir, '.build', build) };
 }
 
 function solutionsIn(dir) {

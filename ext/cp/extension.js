@@ -124,8 +124,8 @@ async function compile(s, debug) {
   const cxx = cxxPath();
   const exe = path.join(s.outDir, (debug ? 'debug' : 'run') + (process.platform === 'win32' ? '.exe' : ''));
   const flags = debug ? [...cxxFlags().filter((f) => !f.startsWith('-O')), '-g', '-O0'] : cxxFlags();
-  const r = await runner.collect(cxx, [...flags, s.file, '-o', exe], { cwd: s.dir, env: toolEnv() });
   const shown = path.relative(s.dir, exe);
+  const r = await runner.collect(cxx, [...flags, s.file, '-o', shown], { cwd: s.dir, env: toolEnv() });
   const packaging = provided.cxx && cxx === provided.cxx ? provided.flags : [];
   return {
     ok: r.code === 0,
@@ -669,7 +669,8 @@ async function renameProblem(node) {
   for (const [name, state] of kept) {
     const renamed = path.parse(name).name === old ? slug + path.extname(name) : name;
     if (renamed !== name && await move(path.join(dir, name), path.join(dir, renamed))) {
-      if (fs.existsSync(path.join(dir, '.build', old))) fs.renameSync(path.join(dir, '.build', old), path.join(dir, '.build', slug));
+      const built = ws.solutionOf(path.join(dir, name)).outDir;
+      if (fs.existsSync(built)) fs.renameSync(built, ws.solutionOf(path.join(dir, renamed)).outDir);
       recall(path.join(dir, renamed), state);
     } else recall(path.join(dir, name), state);
   }

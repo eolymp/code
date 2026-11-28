@@ -36,6 +36,9 @@ test('solutions are recognised by extension', () => {
   assert.equal(ws.langOf('a.txt'), undefined);
   assert.equal(ws.solutionOf('/p/sum/notes.md'), undefined);
   assert.deepEqual(ws.solutionOf(path.join('/p', 'sum', 'brute.cpp')), { file: path.join('/p', 'sum', 'brute.cpp'), dir: path.join('/p', 'sum'), name: 'brute', lang: 'cpp', outDir: path.join('/p', 'sum', '.build', 'brute') });
+  const built = ws.solutionOf(path.join('/p', 'sum', 'й.cpp')).outDir;
+  assert.match(path.basename(built), /^[0-9a-f]{8}$/);
+  assert.equal(ws.solutionOf(path.join('/p', 'sum', 'й.cpp'.normalize('NFD'))).outDir, built);
 });
 
 test('output is compared ignoring trailing spaces and blank lines at the end', () => {
