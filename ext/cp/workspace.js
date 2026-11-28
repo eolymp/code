@@ -194,11 +194,6 @@ function placeContest(dir, { judge, id, contest, lang, template, only }) {
   return placed;
 }
 
-function freeProblemsOf(dir, id, problems) {
-  const taken = problemsIn(dir).map(linkOf).filter((link) => link && link.contest === id).map((link) => link.id);
-  return problems.map((problem, index) => ({ problem, letter: letterOf(index) })).filter((item) => !taken.includes(String(item.problem.id)));
-}
-
 function nextTest(dir) {
   const numbers = testIds(dir).map(Number).filter(Number.isInteger);
   return String(numbers.length ? Math.max(...numbers) + 1 : 1);
@@ -211,5 +206,5 @@ function verdictOf(output, answer) {
 
 module.exports = {
   TEST_FILES, LINK, CONTEST, linkOf, contestOf, letterOf, read, slugOf, badName, langOf, solutionOf, solutionsIn, testIds,
-  othersIn, problemsIn, answerOf, loadTests, saveTest, saveExamples, saveLink, shortSlugOf, contestDirOf, freshDirOf, placeContest, freeProblemsOf, nextTest, verdictOf,
+  othersIn, problemsIn, answerOf, loadTests, saveTest, saveExamples, saveLink, shortSlugOf, contestDirOf, freshDirOf, placeContest, nextTest, verdictOf,
 };

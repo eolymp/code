@@ -153,7 +153,7 @@ function create({ judges, root, templateOf, refresh }) {
       vscode.window.showErrorMessage(t('Could not update the contest problems: {0}', err.message));
       return true;
     }
-    const items = ws.freeProblemsOf(here, contest.id, loaded.problems).map((item) => ({ ...item, label: `${item.letter.toUpperCase()}. ${item.problem.name || ''}` }));
+    const items = loaded.problems.map((problem, index) => ({ problem, label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}` }));
     const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Problems of {0}', loaded.name || contest.name) });
     if (!picked) return true;
     const dir = place(here, judge, contest.id, loaded, String(picked.problem.id))[picked.problem.id];
