@@ -86,10 +86,6 @@ function linkOf(dir) {
   return link && typeof link.id === 'string' ? link : undefined;
 }
 
-function placeOf(dir) {
-  return readJson(path.join(dir, LINK));
-}
-
 function contestOf(dir) {
   const contest = readJson(path.join(dir, CONTEST));
   return contest && typeof contest.id === 'string' ? contest : undefined;
@@ -172,32 +168,23 @@ function freshDirOf(home, name) {
   }
 }
 
+function placeProblem(dir, { judge, contest, letter, problem, lang, template }) {
+  const slug = shortSlugOf(problem.name || '', 20);
+  const at = path.join(dir, slug ? `${letter}-${slug}` : letter);
+  fs.mkdirSync(at, { recursive: true });
+  const solution = solutionsIn(at).find((file) => langOf(file) === lang) || path.join(at, `${path.basename(at)}.${lang}`);
+  const given = (problem.templates || {})[lang];
+  const blank = fs.existsSync(solution) && read(solution) === template && solutionsIn(at).length === 1;
+  if (!fs.existsSync(solution) || (given && blank)) fs.writeFileSync(solution, given || template);
+  saveExamples(at, problem.tests || []);
+  saveLink(path.join(at, LINK), { judge, id: String(problem.id), url: problem.url, contest, letter });
+  return at;
+}
+
 function placeContest(dir, { judge, id, contest, lang, template }) {
   fs.mkdirSync(dir, { recursive: true });
   saveLink(path.join(dir, CONTEST), { judge, id, url: contest.url, name: contest.name });
-  const folders = list(dir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
-    .map((entry) => ({ dir: path.join(dir, entry.name), link: placeOf(path.join(dir, entry.name)) }))
-    .filter((folder) => folder.link && folder.link.judge === judge && folder.link.contest === id);
-  contest.problems.forEach((problem, index) => {
-    const letter = letterOf(index);
-    const known = problem.id !== undefined;
-    const kept = (known && folders.find((folder) => folder.link.id === String(problem.id)))
-      || folders.find((folder) => folder.link.letter === letter && (!known || folder.link.id === undefined));
-    const slug = known ? shortSlugOf(problem.name || '', 20) : '';
-    const at = kept ? kept.dir : path.join(dir, slug ? `${letter}-${slug}` : letter);
-    fs.mkdirSync(at, { recursive: true });
-    const solution = solutionsIn(at).find((file) => langOf(file) === lang) || path.join(at, `${path.basename(at)}.${lang}`);
-    const given = (problem.templates || {})[lang];
-    const blank = fs.existsSync(solution) && read(solution) === template && solutionsIn(at).length === 1;
-    if (!fs.existsSync(solution) || (given && blank)) fs.writeFileSync(solution, given || template);
-    if (!known) {
-      if (!kept) saveLink(path.join(at, LINK), { judge, contest: id, letter });
-      return;
-    }
-    saveExamples(at, problem.tests || []);
-    saveLink(path.join(at, LINK), { judge, id: String(problem.id), url: problem.url, contest: id, letter });
-  });
+  contest.problems.forEach((problem, index) => placeProblem(dir, { judge, contest: id, letter: letterOf(index), problem, lang, template }));
 }
 
 function nextTest(dir) {
@@ -211,6 +198,6 @@ function verdictOf(output, answer) {
 }
 
 module.exports = {
-  TEST_FILES, LINK, CONTEST, linkOf, placeOf, contestOf, letterOf, read, slugOf, badName, langOf, solutionOf, solutionsIn, testIds,
-  othersIn, problemsIn, answerOf, loadTests, saveTest, saveExamples, saveLink, shortSlugOf, contestDirOf, freshDirOf, placeContest, nextTest, verdictOf,
+  TEST_FILES, LINK, CONTEST, linkOf, contestOf, letterOf, read, slugOf, badName, langOf, solutionOf, solutionsIn, testIds,
+  othersIn, problemsIn, answerOf, loadTests, saveTest, saveExamples, saveLink, shortSlugOf, contestDirOf, freshDirOf, placeContest, placeProblem, nextTest, verdictOf,
 };

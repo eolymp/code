@@ -266,7 +266,7 @@
         {
           "command": "cp.submit",
           "group": "navigation@3",
-          "when": "cp.linked && (resourceLangId == cpp || resourceLangId == python)"
+          "when": "cp.submittable && (resourceLangId == cpp || resourceLangId == python)"
         }
       ],
       "view/title": [
@@ -472,7 +472,7 @@
         },
         {
           "command": "cp.submit",
-          "when": "cp.linked"
+          "when": "cp.submittable"
         },
         {
           "command": "cp.openSubmission",
@@ -620,7 +620,7 @@
       {
         "command": "cp.submit",
         "key": "f7",
-        "when": "!inDebugMode && cp.linked && (editorTextFocus || focusedView == cp.tests || focusedView == cp.submission)"
+        "when": "!inDebugMode && cp.submittable && (editorTextFocus || focusedView == cp.tests || focusedView == cp.submission)"
       }
     ],
     "configuration": {

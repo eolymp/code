@@ -96,5 +96,10 @@
   "{0} h {1} min": "{0} год {1} хв",
   "{0} min": "{0} хв",
   "Problems": "Задачі",
-  "Could not update the contest problems: {0}": "Не вдалося оновити задачі змагання: {0}"
+  "Could not update the contest problems: {0}": "Не вдалося оновити задачі змагання: {0}",
+  "Where to submit": "Куди надіслати",
+  "Which problem is {0}?": "Яка це задача: {0}?",
+  "{0} is not installed or does not take solutions.": "{0} не встановлено або він не приймає розв’язки.",
+  "Problems of {0}": "Задачі змагання {0}",
+  "{0} is not installed or does not offer contests.": "{0} не встановлено або він не пропонує змагань."
 }

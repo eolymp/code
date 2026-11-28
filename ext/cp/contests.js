@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const os = require('os');
 const path = require('path');
 const ws = require('./workspace');
+const { listBox } = require('./pickers');
 const { page } = require('./page');
 
 const t = vscode.l10n.t;
@@ -45,15 +46,25 @@ function create({ judges, root, templateOf, refresh }) {
   let panel;
   let shown;
   let asked = 0;
+  let waiting;
   let opened = 0;
 
+  const languageOf = () => vscode.workspace.getConfiguration('cp').get('language');
+
   const place = (dir, judge, id, contest) => {
-    const lang = vscode.workspace.getConfiguration('cp').get('language');
+    const lang = languageOf();
     ws.placeContest(dir, { judge: judge.id, id, contest, lang, template: templateOf(lang) });
   };
 
+  const loadContest = async (judge, id, { signIn } = {}) => {
+    const contest = await judge.describeContest(id);
+    const problems = [];
+    for (const problem of await judge.listContestProblems(id, { signIn })) problems.push(await judge.loadContestProblem(id, { ...problem, url: problem.url || contest.url }));
+    return { ...contest, problems };
+  };
+
   const prepare = async (judge, id) => {
-    const contest = await judge.loadContest(id, { signIn: true });
+    const contest = await loadContest(judge, id, { signIn: true });
     const dir = ws.contestDirOf(HOME, judge.id, id) || ws.freshDirOf(HOME, contest.slug || contest.name || '');
     place(dir, judge, id, contest);
     return dir;
@@ -101,14 +112,15 @@ function create({ judges, root, templateOf, refresh }) {
     opened += 1;
     const mine = opened;
     let contest;
+    let listed;
     try {
-      contest = await judge.describeContest(id);
+      [contest, listed] = await Promise.all([judge.describeContest(id), judge.listContestProblems(id)]);
     } catch (err) {
       if (mine === opened) vscode.window.showErrorMessage(t('Could not open the contest: {0}', err.message));
       return;
     }
     if (mine !== opened) return;
-    shown = { card: { ...cardOf(judge, contest), titles: (contest.titles || []).map((title, index) => ({ letter: ws.letterOf(index).toUpperCase(), title: String(title) })) }, url: contest.url };
+    shown = { card: { ...cardOf(judge, contest), titles: listed.map((problem, index) => ({ letter: ws.letterOf(index).toUpperCase(), title: String(problem.name || '') })) }, url: contest.url };
     if (!panel) {
       panel = vscode.window.createWebviewPanel('cp.contest', shown.card.name, vscode.ViewColumn.Active, { enableScripts: true, localResourceRoots: [vscode.Uri.file(__dirname)] });
       panel.iconPath = new vscode.ThemeIcon('trophy');
@@ -128,17 +140,44 @@ function create({ judges, root, templateOf, refresh }) {
   const adopt = (judge) => {
     const here = root();
     const contest = here && ws.contestOf(here);
-    if (!contest || contest.judge !== judge.id || !judge.loadContest) return;
-    judge.loadContest(contest.id)
+    if (!contest || contest.judge !== judge.id || !judge.listContestProblems) return;
+    clearTimeout(waiting);
+    loadContest(judge, contest.id)
       .then((loaded) => {
         place(here, judge, contest.id, loaded);
         refresh();
+        const wait = Date.parse(loaded.startsAt) - Date.now();
+        if (!loaded.problems.length && wait > 0) waiting = setTimeout(() => adopt(judge), Math.min(wait, 2 ** 31 - 1));
       })
       .catch((err) => vscode.window.showWarningMessage(t('Could not update the contest problems: {0}', err.message)));
   };
 
+  const findProblem = async () => {
+    const here = root();
+    const contest = here && ws.contestOf(here);
+    if (!contest) return false;
+    try {
+      if (!judges.get(contest.judge)) await Promise.allSettled(judges.declared().map((extension) => extension.activate()));
+      const judge = judges.get(contest.judge);
+      if (!judge || !judge.listContestProblems) throw new Error(t('{0} is not installed or does not offer contests.', judge ? judge.label : contest.judge));
+      const list = async () => (await judge.listContestProblems(contest.id, { signIn: true }))
+        .map((problem, index) => ({ label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}`, value: { problem, letter: ws.letterOf(index) } }));
+      const picked = await listBox(list, { placeholder: t('Problems of {0}', contest.name) });
+      if (!picked) return true;
+      const problem = await judge.loadContestProblem(contest.id, { ...picked.problem, url: picked.problem.url || contest.url });
+      const lang = languageOf();
+      const dir = ws.placeProblem(here, { judge: judge.id, contest: contest.id, letter: picked.letter, problem, lang, template: templateOf(lang) });
+      refresh();
+      const solution = ws.solutionsIn(dir).find((file) => ws.langOf(file) === lang) || ws.solutionsIn(dir)[0];
+      if (solution) await vscode.window.showTextDocument(vscode.Uri.file(solution));
+    } catch (err) {
+      if (!(err instanceof vscode.CancellationError)) vscode.window.showErrorMessage(t('Could not update the contest problems: {0}', err.message));
+    }
+    return true;
+  };
+
   const register = (context) => {
-    context.subscriptions.push(judges.onDidRegister(adopt), vscode.window.registerWebviewViewProvider('cp.contests', {
+    context.subscriptions.push(judges.onDidRegister(adopt), { dispose: () => clearTimeout(waiting) }, vscode.window.registerWebviewViewProvider('cp.contests', {
       resolveWebviewView(v) {
         list = v;
         v.webview.options = { enableScripts: true, localResourceRoots: [vscode.Uri.file(__dirname)] };
@@ -153,7 +192,7 @@ function create({ judges, root, templateOf, refresh }) {
     }, { webviewOptions: { retainContextWhenHidden: true } }));
   };
 
-  return { register };
+  return { register, findProblem };
 }
 
 module.exports = { create };

@@ -49,7 +49,7 @@ function create(account) {
     }
   };
 
-  const search = async (query) => {
+  const searchProblems = async (query) => {
     const text = query.trim();
     const number = api.numberIn(text);
     const input = number !== undefined ? { filters: { number: [{ is: 'EQUAL', value: number }] } } : { search: text };
@@ -65,7 +65,7 @@ function create(account) {
     return preferred.map((id) => offered.find((r) => r.id === id)).find(Boolean) || offered[0];
   };
 
-  const load = async (id) => {
+  const loadProblem = async (id) => {
     const { problem } = await get(`/problems/${id}`, { locale: locale() });
     const { items = [] } = await get(`/problems/${id}/templates`, { size: 100 });
     const tests = await examplesOf(problem.examples || []);
@@ -77,7 +77,7 @@ function create(account) {
     return { name: `${problem.number} ${problem.title}`, url: problem.spaceLink, tests, templates };
   };
 
-  const submit = async (problem, { language, source }) => {
+  const createSubmission = async (problem, { language, source }) => {
     const token = await account.token(true);
     const base = problem.contest ? `/contests/${problem.contest}/problems/${problem.id}` : `/problems/${problem.id}`;
     const { items = [] } = await api.get(token, `${base}/runtime`);
@@ -89,7 +89,7 @@ function create(account) {
     return created.submissionId;
   };
 
-  const watch = async (problem, id, update, signal) => {
+  const watchSubmission = async (problem, id, update, signal) => {
     const token = await account.token();
     const route = problem.contest ? `/contests/${problem.contest}/submissions/${id}/watch` : `/submissions/${id}/watch`;
     for await (const { submission } of await api.stream(token, route, { extra: ['GROUPS', 'RUNS'] }, signal)) {
@@ -109,7 +109,7 @@ function create(account) {
     }
   };
 
-  return { id: 'eolymp', label: 'Eolymp', search, load, submit, watch, ...contests.create(account, { get, locale, pick, examplesOf, families: Object.keys(FAMILIES) }) };
+  return { id: 'eolymp', label: 'Eolymp', signIn: () => account.token(true), searchProblems, loadProblem, createSubmission, watchSubmission, ...contests.create(account, { get, locale, pick, examplesOf, families: Object.keys(FAMILIES) }) };
 }
 
 module.exports = { create };

@@ -96,5 +96,10 @@
   "{0} h {1} min": "{0} h {1} min",
   "{0} min": "{0} min",
   "Problems": "Problemi",
-  "Could not update the contest problems: {0}": "Impossibile aggiornare i problemi della gara: {0}"
+  "Could not update the contest problems: {0}": "Impossibile aggiornare i problemi della gara: {0}",
+  "Where to submit": "Dove inviare",
+  "Which problem is {0}?": "Quale problema è {0}?",
+  "{0} is not installed or does not take solutions.": "{0} non è installato o non accetta soluzioni.",
+  "Problems of {0}": "Problemi di {0}",
+  "{0} is not installed or does not offer contests.": "{0} non è installato o non offre gare."
 }

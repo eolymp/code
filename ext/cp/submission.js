@@ -69,7 +69,7 @@ async function watch(judge, link, id, file) {
   await vscode.commands.executeCommand('setContext', 'cp.submitted', true);
   await vscode.commands.executeCommand('cp.submission.focus');
   try {
-    await judge.watch(link, id, (submission) => {
+    await judge.watchSubmission(link, id, (submission) => {
       if (mine.signal.aborted) return;
       shown = { submission, name, file, judge: judge.label };
       post();

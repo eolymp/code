@@ -1,23 +1,16 @@
-const crypto = require('crypto');
 const http = require('http');
 
-const CLIENT = 'code';
-const SCOPE = 'openid profile offline_access atlas:problem:read atlas:submission:read atlas:submission:write judge:contest:read judge:contest:participate';
-const AUTHORIZE = 'https://accounts.eolymp.com/authorize';
-const API = 'https://api.eolymp.com/oauth2';
+const SPACE = 'https://api.eolymp.com/spaces/00000000-0000-0000-0000-000000000000';
 
 class Rejected extends Error {}
 
-function random() {
-  return crypto.randomBytes(32).toString('base64url');
-}
-
-function listen(state, pages) {
+function listen(pages) {
   let server;
+  let expected;
   const code = new Promise((resolve, reject) => {
     server = http.createServer((req, res) => {
       const url = new URL(req.url, 'http://127.0.0.1');
-      if (url.pathname !== '/callback' || url.searchParams.get('state') !== state) {
+      if (url.pathname !== '/callback' || !expected || url.searchParams.get('state') !== expected) {
         res.writeHead(404).end();
         return;
       }
@@ -33,43 +26,46 @@ function listen(state, pages) {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', () => resolve({
       redirect: `http://127.0.0.1:${server.address().port}/callback`,
-      code,
+      expect: (state) => {
+        expected = state;
+        return code;
+      },
       close: () => server.close(),
     }));
   });
 }
 
-async function post(path, fields) {
-  const res = await fetch(`${API}/${path}`, { method: 'POST', body: new URLSearchParams(fields) });
+async function call(path, init) {
+  const res = await fetch(`${SPACE}/${path}`, { method: 'POST', ...init });
   const body = await res.json().catch(() => ({}));
   if (res.ok) return body;
-  if (res.status === 400) throw new Rejected(body.message || `HTTP ${res.status}`);
+  if (res.status === 400 || res.status === 412) throw new Rejected(body.message || `HTTP ${res.status}`);
   throw new Error(body.message || `HTTP ${res.status}`);
 }
 
+const json = (body) => ({ headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const form = (fields) => ({ body: new URLSearchParams(fields) });
+
 function session(body, refresh) {
-  return { access: body.access_token, refresh: body.refresh_token || refresh, expires: Date.now() + (body.expires_in || 0) * 1000 };
+  return {
+    access: body.access_token || body.accessToken,
+    refresh: body.refresh_token || body.refreshToken || refresh,
+    expires: Date.now() + Number(body.expires_in || body.expiresIn || 0) * 1000,
+  };
 }
 
 async function signIn({ open, pages, lang, cancelled }) {
-  const state = random();
-  const verifier = random();
-  const local = await listen(state, pages);
+  const local = await listen(pages);
   try {
-    const query = {
-      response_type: 'code',
-      client_id: CLIENT,
-      redirect_uri: local.redirect,
-      scope: SCOPE,
-      state,
-      code_challenge: crypto.createHash('sha256').update(verifier).digest('base64url'),
-      code_challenge_method: 'S256',
-      lang,
-    };
-    if (!await open(`${AUTHORIZE}?${Object.entries(query).map(([name, value]) => `${name}=${encodeURIComponent(value)}`).join('&')}`)) return undefined;
-    const code = await Promise.race([local.code, cancelled]);
+    const { redirectUri } = await call('sso:request', json({ redirectUri: local.redirect }));
+    const login = new URL(redirectUri);
+    login.searchParams.set('lang', lang);
+    const state = login.searchParams.get('state');
+    const answer = local.expect(state);
+    if (!await open(login.toString())) return undefined;
+    const code = await Promise.race([answer, cancelled]);
     if (!code) return undefined;
-    return session(await post('token', { grant_type: 'authorization_code', client_id: CLIENT, code, code_verifier: verifier, redirect_uri: local.redirect }));
+    return session(await call('sso:exchange', json({ code, state })));
   } finally {
     local.close();
   }
@@ -77,15 +73,15 @@ async function signIn({ open, pages, lang, cancelled }) {
 
 async function refresh(kept) {
   if (!kept.refresh) throw new Rejected('session expired');
-  return session(await post('token', { grant_type: 'refresh_token', client_id: CLIENT, refresh_token: kept.refresh }), kept.refresh);
+  return session(await call('oauth2/token', form({ grant_type: 'refresh_token', refresh_token: kept.refresh })), kept.refresh);
 }
 
 async function revoke(kept) {
-  await post('revoke', { token: kept.refresh || kept.access });
+  await call('oauth2/revoke', form({ token: kept.refresh || kept.access }));
 }
 
 async function userinfo(access) {
-  const res = await fetch(`${API}/userinfo`, { headers: { Authorization: `Bearer ${access}` } });
+  const res = await fetch(`${SPACE}/oauth2/userinfo`, { headers: { Authorization: `Bearer ${access}` } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
