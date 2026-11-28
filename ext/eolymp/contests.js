@@ -33,6 +33,7 @@ function contestOf(c, viewer) {
   return {
     id: c.id,
     name: c.name,
+    slug: c.slug,
     url: c.slug && c.spaceLink ? c.spaceLink.replace(/[^/]+$/, encodeURIComponent(c.slug)) : c.spaceLink,
     image: c.imageUrl,
     startsAt: c.startsAt,
@@ -59,12 +60,7 @@ function create(account, { get, locale, pick, examplesOf, families }) {
 
   const describeContest = async (id) => {
     const { contest } = await get(`/contests/${id}`);
-    const token = await account.token();
-    const [viewer, { items = [] }] = await Promise.all([
-      viewerOf(token, id),
-      api.get(token, `/contests/${id}/problems`, { size: 100, locale: locale() }).catch(unless(401, 403)),
-    ]);
-    return { ...contestOf(contest, viewer), titles: items.sort((a, b) => a.index - b.index).map((problem) => problem.title) };
+    return contestOf(contest, await viewerOf(await account.token(), id));
   };
 
   const searchContests = async (query) => {
@@ -79,28 +75,27 @@ function create(account, { get, locale, pick, examplesOf, families }) {
     return items.map((c) => contestOf(c));
   };
 
-  const loadContest = async (id, { signIn } = {}) => {
-    const { contest } = await get(`/contests/${id}`);
-    const shown = contestOf(contest);
-    const token = await account.token(signIn).catch(() => undefined);
+  const problemsOf = async (token, id) => {
     const { items = [] } = await api.get(token, `/contests/${id}/problems`, { size: 100, locale: locale() }).catch(unless(401, 403));
-    if (!items.length) return { ...shown, slug: contest.slug, problems: [] };
-    const problems = [];
-    for (const problem of items.sort((a, b) => a.index - b.index)) {
-      const base = `/contests/${id}/problems/${problem.id}`;
-      const [{ items: examples = [] }, { items: runtimes = [] }] = await Promise.all([api.get(token, `${base}/examples`), api.get(token, `${base}/runtime`)]);
-      const templates = {};
-      for (const lang of families) {
-        const runtime = pick(runtimes, lang);
-        const { template } = runtime ? await api.get(token, `${base}/lookup-template`, { runtime: runtime.id }).catch(unless(404)) : {};
-        if (template && typeof template.source === 'string') templates[lang] = template.source.replace(/\r\n/g, '\n');
-      }
-      problems.push({ id: problem.id, name: problem.title, url: problem.spaceLink || shown.url, tests: await examplesOf(examples), templates });
-    }
-    return { ...shown, slug: contest.slug, problems };
+    return items.sort((a, b) => a.index - b.index).map((problem) => ({ id: problem.id, name: problem.title, url: problem.spaceLink }));
   };
 
-  return { searchContests, describeContest, loadContest };
+  const detailsOf = async (token, id, problem) => {
+    const base = `/contests/${id}/problems/${problem.id}`;
+    const [{ items: examples = [] }, { items: runtimes = [] }] = await Promise.all([api.get(token, `${base}/examples`), api.get(token, `${base}/runtime`)]);
+    const templates = {};
+    for (const lang of families) {
+      const runtime = pick(runtimes, lang);
+      const { template } = runtime ? await api.get(token, `${base}/lookup-template`, { runtime: runtime.id }).catch(unless(404)) : {};
+      if (template && typeof template.source === 'string') templates[lang] = template.source.replace(/\r\n/g, '\n');
+    }
+    return { ...problem, tests: await examplesOf(examples), templates };
+  };
+
+  const listContestProblems = async (id, { signIn } = {}) => problemsOf(await account.token(signIn).catch(() => undefined), id);
+
+  const loadContestProblem = async (id, problem) => detailsOf(await account.token(), id, problem);
+  return { searchContests, describeContest, listContestProblems, loadContestProblem };
 }
 
 module.exports = { create };

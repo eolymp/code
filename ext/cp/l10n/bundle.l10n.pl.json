@@ -97,10 +97,8 @@
   "{0} min": "{0} min",
   "Problems": "Zadania",
   "Could not update the contest problems: {0}": "Nie udało się zaktualizować zadań zawodów: {0}",
-  "the contest does not show this problem yet.": "zawody jeszcze nie pokazują tego zadania.",
   "Where to submit": "Gdzie wysłać",
   "Which problem is {0}?": "Które zadanie to {0}?",
   "{0} is not installed or does not take solutions.": "{0} nie jest zainstalowany lub nie przyjmuje rozwiązań.",
-  "Problems of {0}": "Zadania: {0}",
-  "Loading the contest problems…": "Wczytywanie zadań zawodów…"
+  "Problems of {0}": "Zadania: {0}"
 }

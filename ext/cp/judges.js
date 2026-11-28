@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const path = require('path');
 const ws = require('./workspace');
 const submission = require('./submission');
+const { searchBox, listBox } = require('./pickers');
 
 const t = vscode.l10n.t;
 
@@ -13,7 +14,7 @@ function create(createProblem, refresh) {
   const judges = new Map();
   const registered = new vscode.EventEmitter();
 
-  const submitters = () => [...judges.values()].filter((judge) => judge.submit && judge.watch);
+  const submitters = () => [...judges.values()].filter((judge) => judge.submitSolution && judge.watchSubmission);
 
   const dirOf = (document) => {
     const folder = document.uri.scheme === 'file' && ws.langOf(document.fileName) ? vscode.workspace.getWorkspaceFolder(document.uri) : undefined;
@@ -50,7 +51,7 @@ function create(createProblem, refresh) {
 
   const submitterOf = (id) => {
     const judge = judges.get(id);
-    if (!judge || !judge.submit || !judge.watch) throw new Error(t('{0} is not installed or does not take solutions.', judge ? judge.label : id));
+    if (!judge || !judge.submitSolution || !judge.watchSubmission) throw new Error(t('{0} is not installed or does not take solutions.', judge ? judge.label : id));
     return judge;
   };
 
@@ -60,18 +61,19 @@ function create(createProblem, refresh) {
     const judge = contest ? submitterOf(contest.judge) : await choose(submitters(), t('Where to submit'));
     if (!judge) return undefined;
     if (judge.signIn) await judge.signIn();
-    if (contest && judge.loadContest) {
-      const loaded = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: t('Loading the contest problems…') }, () => judge.loadContest(contest.id, { signIn: true }));
-      const items = loaded.problems.map((problem, index) => ({ problem, letter: ws.letterOf(index), label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}` }));
-      if (!items.length) throw new Error(t('the contest does not show this problem yet.'));
-      const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Which problem is {0}?', path.basename(dir)) });
+    const title = t('Which problem is {0}?', path.basename(dir));
+    if (contest && judge.listContestProblems) {
+      const list = async () => (await judge.listContestProblems(contest.id, { signIn: true }))
+        .map((problem, index) => ({ label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}`, value: { problem, letter: ws.letterOf(index) } }));
+      const picked = await listBox(list, { placeholder: title });
       if (!picked) return undefined;
-      ws.saveExamples(dir, picked.problem.tests || []);
-      ws.saveLink(path.join(dir, ws.LINK), { judge: judge.id, id: String(picked.problem.id), url: picked.problem.url, contest: contest.id, letter: picked.letter });
+      const problem = await judge.loadContestProblem(contest.id, picked.problem);
+      ws.saveExamples(dir, problem.tests || []);
+      ws.saveLink(path.join(dir, ws.LINK), { judge: judge.id, id: String(problem.id), url: problem.url, contest: contest.id, letter: picked.letter });
     } else {
-      const found = await searchFor(judge, t('Which problem is {0}?', path.basename(dir)));
+      const found = await problemFrom(judge, title);
       if (!found) return undefined;
-      const problem = await judge.load(found.id);
+      const problem = await judge.loadProblem(found.id);
       ws.saveExamples(dir, problem.tests || []);
       ws.saveLink(path.join(dir, ws.LINK), { judge: judge.id, id: String(found.id), url: problem.url });
     }
@@ -97,7 +99,7 @@ function create(createProblem, refresh) {
     const problem = { id: link.id, url: link.url, contest: link.contest };
     let id;
     try {
-      id = await judge.submit(problem, { language: ws.langOf(file), source: editor.document.getText() });
+      id = await judge.submitSolution(problem, { language: ws.langOf(file), source: editor.document.getText() });
     } catch (err) {
       if (!(err instanceof vscode.CancellationError)) vscode.window.showErrorMessage(t('Could not submit {0}: {1}', path.basename(file), err.message));
     }
@@ -111,7 +113,7 @@ function create(createProblem, refresh) {
 
   const open = async (judge, found) => {
     try {
-      const problem = await judge.load(found.id);
+      const problem = await judge.loadProblem(found.id);
       const dir = await createProblem(problem.name, problem.templates);
       if (!dir) return;
       ws.saveExamples(dir, problem.tests || []);
@@ -123,49 +125,10 @@ function create(createProblem, refresh) {
     }
   };
 
-  const searchFor = (judge, title) => new Promise((resolve) => {
-    const box = vscode.window.createQuickPick();
-    let asked = 0;
-    let timer;
-    let picked;
-    const look = () => {
-      asked += 1;
-      const mine = asked;
-      box.busy = true;
-      judge.search(box.value).then((found) => {
-        if (mine !== asked) return;
-        box.title = title;
-        box.items = found.map((problem) => ({ label: problem.label, description: problem.description, alwaysShow: true, problem }));
-        box.busy = false;
-      }, (err) => {
-        if (mine !== asked) return;
-        box.title = t('Could not search: {0}', err.message);
-        box.items = [];
-        box.busy = false;
-      });
-    };
-    box.title = title;
-    box.placeholder = t('Search problems on {0}', judge.label);
-    box.onDidChangeValue(() => {
-      box.busy = true;
-      clearTimeout(timer);
-      timer = setTimeout(look, 250);
-    });
-    box.onDidAccept(() => {
-      const item = box.selectedItems[0];
-      if (!item || box.busy) return;
-      picked = item.problem;
-      box.hide();
-    });
-    box.onDidHide(() => {
-      clearTimeout(timer);
-      asked += 1;
-      box.dispose();
-      resolve(picked);
-    });
-    box.show();
-    look();
-  });
+  const problemFrom = (judge, title) => searchBox(
+    async (query) => (await judge.searchProblems(query)).map((problem) => ({ label: problem.label, description: problem.description, value: problem })),
+    { title, placeholder: t('Search problems on {0}', judge.label) },
+  );
 
   const find = async () => {
     if (!vscode.workspace.workspaceFolders) {
@@ -174,7 +137,7 @@ function create(createProblem, refresh) {
     }
     const judge = await choose([...judges.values()], t('Where to look for a problem'));
     if (!judge) return;
-    const found = await searchFor(judge);
+    const found = await problemFrom(judge);
     if (found) open(judge, found);
   };
 

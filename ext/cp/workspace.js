@@ -168,25 +168,23 @@ function freshDirOf(home, name) {
   }
 }
 
-function placeContest(dir, { judge, id, contest, lang, template, only }) {
+function placeProblem(dir, { judge, contest, letter, problem, lang, template }) {
+  const slug = shortSlugOf(problem.name || '', 20);
+  const at = path.join(dir, slug ? `${letter}-${slug}` : letter);
+  fs.mkdirSync(at, { recursive: true });
+  const solution = solutionsIn(at).find((file) => langOf(file) === lang) || path.join(at, `${path.basename(at)}.${lang}`);
+  const given = (problem.templates || {})[lang];
+  const blank = fs.existsSync(solution) && read(solution) === template && solutionsIn(at).length === 1;
+  if (!fs.existsSync(solution) || (given && blank)) fs.writeFileSync(solution, given || template);
+  saveExamples(at, problem.tests || []);
+  saveLink(path.join(at, LINK), { judge, id: String(problem.id), url: problem.url, contest, letter });
+  return at;
+}
+
+function placeContest(dir, { judge, id, contest, lang, template }) {
   fs.mkdirSync(dir, { recursive: true });
   saveLink(path.join(dir, CONTEST), { judge, id, url: contest.url, name: contest.name });
-  const placed = {};
-  contest.problems.forEach((problem, index) => {
-    if (only !== undefined && String(problem.id) !== only) return;
-    const letter = letterOf(index);
-    const slug = shortSlugOf(problem.name || '', 20);
-    const at = path.join(dir, slug ? `${letter}-${slug}` : letter);
-    fs.mkdirSync(at, { recursive: true });
-    const solution = solutionsIn(at).find((file) => langOf(file) === lang) || path.join(at, `${path.basename(at)}.${lang}`);
-    const given = (problem.templates || {})[lang];
-    const blank = fs.existsSync(solution) && read(solution) === template && solutionsIn(at).length === 1;
-    if (!fs.existsSync(solution) || (given && blank)) fs.writeFileSync(solution, given || template);
-    saveExamples(at, problem.tests || []);
-    saveLink(path.join(at, LINK), { judge, id: String(problem.id), url: problem.url, contest: id, letter });
-    placed[problem.id] = at;
-  });
-  return placed;
+  contest.problems.forEach((problem, index) => placeProblem(dir, { judge, contest: id, letter: letterOf(index), problem, lang, template }));
 }
 
 function nextTest(dir) {
@@ -201,5 +199,5 @@ function verdictOf(output, answer) {
 
 module.exports = {
   TEST_FILES, LINK, CONTEST, linkOf, contestOf, letterOf, read, slugOf, badName, langOf, solutionOf, solutionsIn, testIds,
-  othersIn, problemsIn, answerOf, loadTests, saveTest, saveExamples, saveLink, shortSlugOf, contestDirOf, freshDirOf, placeContest, nextTest, verdictOf,
+  othersIn, problemsIn, answerOf, loadTests, saveTest, saveExamples, saveLink, shortSlugOf, contestDirOf, freshDirOf, placeContest, placeProblem, nextTest, verdictOf,
 };

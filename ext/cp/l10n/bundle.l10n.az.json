@@ -97,10 +97,8 @@
   "{0} min": "{0} dəq",
   "Problems": "Məsələlər",
   "Could not update the contest problems: {0}": "Yarışın məsələlərini yeniləmək mümkün olmadı: {0}",
-  "the contest does not show this problem yet.": "yarış bu məsələni hələ göstərmir.",
   "Where to submit": "Hara göndərmək",
   "Which problem is {0}?": "{0} hansı məsələdir?",
   "{0} is not installed or does not take solutions.": "{0} quraşdırılmayıb və ya həll qəbul etmir.",
-  "Problems of {0}": "{0} məsələləri",
-  "Loading the contest problems…": "Yarışın məsələləri yüklənir…"
+  "Problems of {0}": "{0} məsələləri"
 }

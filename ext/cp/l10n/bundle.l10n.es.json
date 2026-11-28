@@ -97,10 +97,8 @@
   "{0} min": "{0} min",
   "Problems": "Problemas",
   "Could not update the contest problems: {0}": "No se pudieron actualizar los problemas del concurso: {0}",
-  "the contest does not show this problem yet.": "el concurso aún no muestra este problema.",
   "Where to submit": "Dónde enviar",
   "Which problem is {0}?": "¿Qué problema es {0}?",
   "{0} is not installed or does not take solutions.": "{0} no está instalado o no acepta soluciones.",
-  "Problems of {0}": "Problemas de {0}",
-  "Loading the contest problems…": "Cargando los problemas del concurso…"
+  "Problems of {0}": "Problemas de {0}"
 }

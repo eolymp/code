@@ -120,18 +120,17 @@ test('a contest is laid out as letter folders once its problems show, and keeps 
   assert.equal(ws.linkOf(path.join(dir, 'c-third-problem')).id, 'p3');
 });
 
-test('a single contest problem can be added, in the folder named after it', () => {
+test('a contest problem goes to the folder named after it, found again by that name', () => {
   const dir = folder({});
-  const problems = [{ id: 'p1', name: 'One' }, { id: 'p2', name: 'Two' }];
-  const placed = ws.placeContest(dir, { judge: 'eolymp', id: 'c1', contest: { name: 'Round', url: 'u', problems }, lang: 'cpp', template: 'BLANK', only: 'p2' });
-  assert.deepEqual(names(ws.problemsIn(dir)), ['b-two']);
-  assert.equal(placed.p2, path.join(dir, 'b-two'));
+  const place = () => ws.placeProblem(dir, { judge: 'eolymp', contest: 'c1', letter: 'b', problem: { id: 'p2', name: 'Two', url: 'pu' }, lang: 'cpp', template: 'BLANK' });
+  assert.equal(place(), path.join(dir, 'b-two'));
+  assert.deepEqual(ws.linkOf(path.join(dir, 'b-two')), { judge: 'eolymp', id: 'p2', url: 'pu', contest: 'c1', letter: 'b' });
   fs.writeFileSync(path.join(dir, 'b-two', 'b-two.cpp'), 'mine');
   fs.renameSync(path.join(dir, 'b-two'), path.join(dir, 'b-old'));
-  ws.placeContest(dir, { judge: 'eolymp', id: 'c1', contest: { name: 'Round', url: 'u', problems }, lang: 'cpp', template: 'BLANK', only: 'p2' });
+  place();
   assert.deepEqual(names(ws.problemsIn(dir)), ['b-old', 'b-two']);
   fs.writeFileSync(path.join(dir, 'b-two', 'b-two.cpp'), 'kept');
-  ws.placeContest(dir, { judge: 'eolymp', id: 'c1', contest: { name: 'Round', url: 'u', problems }, lang: 'cpp', template: 'BLANK', only: 'p2' });
+  place();
   assert.equal(ws.read(path.join(dir, 'b-two', 'b-two.cpp')), 'kept');
 });
 

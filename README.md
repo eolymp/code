@@ -31,23 +31,24 @@ An extension adds an online judge by calling `registerJudge` on the API the Comp
       id: 'example',
       label: 'Example',
       signIn: async () => {},
-      search: async (query) => [{ id, label, description }],
-      load: async (id) => ({ name, url, tests: [{ input, answer }], templates: { cpp, py } }),
-      submit: async (problem, { language, source }) => submissionId,
-      watch: async (problem, submissionId, update, signal) => {},
+      searchProblems: async (query) => [{ id, label, description }],
+      loadProblem: async (id) => ({ name, url, tests: [{ input, answer }], templates: { cpp, py } }),
+      submitSolution: async (problem, { language, source }) => submissionId,
+      watchSubmission: async (problem, submissionId, update, signal) => {},
     });
 
-`problem` is `{ id, url, contest }`, kept in `.problem.json` next to the solution; `contest` is set for a problem of a contest. `language` is `cpp` or `py`. A judge without `submit` and `watch` only offers its problems. Submit is offered for every solution; when its folder has no `.problem.json` yet, the user signs in with `signIn`, if the judge has it, and picks the problem it solves: from the contest when the folder is in one, otherwise from the judge's search.
+`problem` is `{ id, url, contest }`, kept in `.problem.json` next to the solution; `contest` is set for a problem of a contest. `language` is `cpp` or `py`. A judge without `submitSolution` and `watchSubmission` only offers its problems. Submit is offered for every solution; when its folder has no `.problem.json` yet, the user signs in with `signIn`, if the judge has it, and picks the problem it solves: from the contest when the folder is in one, otherwise from the judge's search.
 
-A judge that also has contests declares `"cp": { "contests": true }` in its `package.json`, so that a search in the Contests view starts it first, and adds three functions:
+A judge that also has contests declares `"cp": { "contests": true }` in its `package.json`, so that a search in the Contests view starts it first, and adds four functions:
 
       searchContests: async (query) => [contest],
-      describeContest: async (id) => ({ ...contest, titles }),
-      loadContest: async (id, { signIn }) => ({ ...contest, slug, problems: [{ id, name, url, tests, templates }] }),
+      describeContest: async (id) => contest,
+      listContestProblems: async (id, { signIn }) => [{ id, name, url }],
+      loadContestProblem: async (id, problem) => ({ ...problem, tests, templates }),
 
-A contest is `{ id, name, url, image, startsAt, endsAt, status, problems, participants }`, where `status` is a list of labels the judge has already worked out and translated, `[{ label, tone }]`, with `tone` one of `live`, `upcoming`, `attention`, `virtual`, `done` or `blocked`, and `problems` and `participants` are counts. `titles` are the titles of the contest's problems in order, when the user may see them; the contest page lists them. Opening a contest in the editor creates a folder for it in `~/Eolymp` with `.contest.json` and a folder for each problem, named by its letter and as many leading words of its title as fit in 20 characters (`a-two-sum`). `signIn` is set when the user opens the contest, so the judge may ask them to sign in. While the judge does not show the problems, the contest folder stays empty; the folders are added when it does, on opening the contest again or its folder, or when the contest starts. In a contest folder, finding a problem lists the contest's problems and opens the picked one in its folder, created if it is missing; the list is empty while the judge does not show them. A problem's folder is found by its name, so a renamed folder is left alone and a new one is created.
+A contest is `{ id, name, slug, url, image, startsAt, endsAt, status, problems, participants }`, where `status` is a list of labels the judge has already worked out and translated, `[{ label, tone }]`, with `tone` one of `live`, `upcoming`, `attention`, `virtual`, `done` or `blocked`, and `problems` and `participants` are counts. `listContestProblems` gives the problems in order with one quick request, and an empty list while the user may not see them; the contest page lists them. `loadContestProblem` adds a problem's tests and templates. Opening a contest in the editor creates a folder for it in `~/Eolymp` with `.contest.json` and a folder for each problem, named by its letter and as many leading words of its title as fit in 20 characters (`a-two-sum`). `signIn` is set when the user opens the contest, so the judge may ask them to sign in. While the judge does not show the problems, the contest folder stays empty; the folders are added when it does, on opening the contest again or its folder, or when the contest starts. In a contest folder, finding a problem lists the contest's problems and opens the picked one in its folder, created if it is missing; the list is empty while the judge does not show them. A problem's folder is found by its name, so a renamed folder is left alone and a new one is created.
 
-`watch` calls `update` with the state of the submission every time it changes and returns when testing is over:
+`watchSubmission` calls `update` with the state of the submission every time it changes and returns when testing is over:
 
     { id, label, url, message, verdict, score, maxScore, time, memory, children }
 

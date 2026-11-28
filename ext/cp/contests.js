@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const os = require('os');
 const path = require('path');
 const ws = require('./workspace');
+const { listBox } = require('./pickers');
 const { page } = require('./page');
 
 const t = vscode.l10n.t;
@@ -48,13 +49,22 @@ function create({ judges, root, templateOf, refresh }) {
   let waiting;
   let opened = 0;
 
-  const place = (dir, judge, id, contest, only) => {
-    const lang = vscode.workspace.getConfiguration('cp').get('language');
-    return ws.placeContest(dir, { judge: judge.id, id, contest, lang, template: templateOf(lang), only });
+  const languageOf = () => vscode.workspace.getConfiguration('cp').get('language');
+
+  const place = (dir, judge, id, contest) => {
+    const lang = languageOf();
+    ws.placeContest(dir, { judge: judge.id, id, contest, lang, template: templateOf(lang) });
+  };
+
+  const loadContest = async (judge, id, { signIn } = {}) => {
+    const contest = await judge.describeContest(id);
+    const problems = [];
+    for (const problem of await judge.listContestProblems(id, { signIn })) problems.push(await judge.loadContestProblem(id, { ...problem, url: problem.url || contest.url }));
+    return { ...contest, problems };
   };
 
   const prepare = async (judge, id) => {
-    const contest = await judge.loadContest(id, { signIn: true });
+    const contest = await loadContest(judge, id, { signIn: true });
     const dir = ws.contestDirOf(HOME, judge.id, id) || ws.freshDirOf(HOME, contest.slug || contest.name || '');
     place(dir, judge, id, contest);
     return dir;
@@ -102,14 +112,15 @@ function create({ judges, root, templateOf, refresh }) {
     opened += 1;
     const mine = opened;
     let contest;
+    let listed;
     try {
-      contest = await judge.describeContest(id);
+      [contest, listed] = await Promise.all([judge.describeContest(id), judge.listContestProblems(id)]);
     } catch (err) {
       if (mine === opened) vscode.window.showErrorMessage(t('Could not open the contest: {0}', err.message));
       return;
     }
     if (mine !== opened) return;
-    shown = { card: { ...cardOf(judge, contest), titles: (contest.titles || []).map((title, index) => ({ letter: ws.letterOf(index).toUpperCase(), title: String(title) })) }, url: contest.url };
+    shown = { card: { ...cardOf(judge, contest), titles: listed.map((problem, index) => ({ letter: ws.letterOf(index).toUpperCase(), title: String(problem.name || '') })) }, url: contest.url };
     if (!panel) {
       panel = vscode.window.createWebviewPanel('cp.contest', shown.card.name, vscode.ViewColumn.Active, { enableScripts: true, localResourceRoots: [vscode.Uri.file(__dirname)] });
       panel.iconPath = new vscode.ThemeIcon('trophy');
@@ -129,9 +140,9 @@ function create({ judges, root, templateOf, refresh }) {
   const adopt = (judge) => {
     const here = root();
     const contest = here && ws.contestOf(here);
-    if (!contest || contest.judge !== judge.id || !judge.loadContest) return;
+    if (!contest || contest.judge !== judge.id || !judge.listContestProblems) return;
     clearTimeout(waiting);
-    judge.loadContest(contest.id)
+    loadContest(judge, contest.id)
       .then((loaded) => {
         place(here, judge, contest.id, loaded);
         refresh();
@@ -148,14 +159,15 @@ function create({ judges, root, templateOf, refresh }) {
     try {
       if (!judges.get(contest.judge)) await Promise.allSettled(judges.declared().map((extension) => extension.activate()));
       const judge = judges.get(contest.judge);
-      if (!judge || !judge.loadContest) throw new Error(t('{0} is not installed or does not take solutions.', contest.judge));
-      const loaded = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: t('Loading the contest problems…') }, () => judge.loadContest(contest.id, { signIn: true }));
-      const items = loaded.problems.map((problem, index) => ({ problem, label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}` }));
-      const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Problems of {0}', loaded.name || contest.name) });
+      if (!judge || !judge.listContestProblems) throw new Error(t('{0} is not installed or does not take solutions.', contest.judge));
+      const list = async () => (await judge.listContestProblems(contest.id, { signIn: true }))
+        .map((problem, index) => ({ label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}`, value: { problem, letter: ws.letterOf(index) } }));
+      const picked = await listBox(list, { placeholder: t('Problems of {0}', contest.name) });
       if (!picked) return true;
-      const dir = place(here, judge, contest.id, loaded, String(picked.problem.id))[picked.problem.id];
+      const problem = await judge.loadContestProblem(contest.id, { ...picked.problem, url: picked.problem.url || contest.url });
+      const lang = languageOf();
+      const dir = ws.placeProblem(here, { judge: judge.id, contest: contest.id, letter: picked.letter, problem, lang, template: templateOf(lang) });
       refresh();
-      const lang = vscode.workspace.getConfiguration('cp').get('language');
       const solution = ws.solutionsIn(dir).find((file) => ws.langOf(file) === lang) || ws.solutionsIn(dir)[0];
       if (solution) await vscode.window.showTextDocument(vscode.Uri.file(solution));
     } catch (err) {
