@@ -60,7 +60,7 @@ function create(createProblem, refresh) {
     if (judge.signIn) await judge.signIn();
     if (contest && judge.loadContest) {
       const loaded = await judge.loadContest(contest.id, { signIn: true });
-      const items = ws.freeProblemsOf(home, contest.id, loaded.problems).map((item) => ({ ...item, label: `${item.letter.toUpperCase()}. ${item.problem.name || ''}` }));
+      const items = loaded.problems.map((problem, index) => ({ problem, letter: ws.letterOf(index), label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}` }));
       if (!items.length) throw new Error(t('the contest does not show this problem yet.'));
       const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Which problem is {0}?', path.basename(dir)) });
       if (!picked) return undefined;
