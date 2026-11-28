@@ -96,5 +96,8 @@
   "{0} h {1} min": "{0} godz. {1} min",
   "{0} min": "{0} min",
   "Problems": "Zadania",
-  "Could not update the contest problems: {0}": "Nie udało się zaktualizować zadań zawodów: {0}"
+  "Could not update the contest problems: {0}": "Nie udało się zaktualizować zadań zawodów: {0}",
+  "the contest does not show this problem yet.": "zawody jeszcze nie pokazują tego zadania.",
+  "Where to submit": "Gdzie wysłać",
+  "Which problem is {0}?": "Które zadanie to {0}?"
 }

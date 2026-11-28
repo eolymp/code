@@ -96,5 +96,8 @@
   "{0} h {1} min": "{0} sa {1} dk",
   "{0} min": "{0} dk",
   "Problems": "Problemler",
-  "Could not update the contest problems: {0}": "Yarışma problemleri güncellenemedi: {0}"
+  "Could not update the contest problems: {0}": "Yarışma problemleri güncellenemedi: {0}",
+  "the contest does not show this problem yet.": "yarışma bu problemi henüz göstermiyor.",
+  "Where to submit": "Nereye gönderilsin",
+  "Which problem is {0}?": "{0} hangi problem?"
 }

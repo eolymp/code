@@ -109,7 +109,7 @@ function create(account) {
     }
   };
 
-  return { id: 'eolymp', label: 'Eolymp', search, load, submit, watch, ...contests.create(account, { get, locale, pick, examplesOf, families: Object.keys(FAMILIES) }) };
+  return { id: 'eolymp', label: 'Eolymp', signIn: () => account.token(true), search, load, submit, watch, ...contests.create(account, { get, locale, pick, examplesOf, families: Object.keys(FAMILIES) }) };
 }
 
 module.exports = { create };

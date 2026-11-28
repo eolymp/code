@@ -30,13 +30,14 @@ An extension adds an online judge by calling `registerJudge` on the API the Comp
     cp.registerJudge({
       id: 'example',
       label: 'Example',
+      signIn: async () => {},
       search: async (query) => [{ id, label, description }],
       load: async (id) => ({ name, url, tests: [{ input, answer }], templates: { cpp, py } }),
       submit: async (problem, { language, source }) => submissionId,
       watch: async (problem, submissionId, update, signal) => {},
     });
 
-`problem` is `{ id, url, contest }`, kept in `.problem.json` next to the solution; `contest` is set for a problem of a contest. `language` is `cpp` or `py`. A judge without `submit` and `watch` only offers its problems.
+`problem` is `{ id, url, contest }`, kept in `.problem.json` next to the solution; `contest` is set for a problem of a contest. `language` is `cpp` or `py`. A judge without `submit` and `watch` only offers its problems. Submit is offered for every solution; when its folder has no `.problem.json` yet, the user signs in with `signIn`, if the judge has it, and picks the problem it solves: from the contest when the folder is in one, otherwise from the judge's search.
 
 A judge that also has contests declares `"cp": { "contests": true }` in its `package.json`, so that a search in the Contests view starts it first, and adds three functions:
 

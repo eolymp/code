@@ -96,5 +96,8 @@
   "{0} h {1} min": "{0} saat {1} dəq",
   "{0} min": "{0} dəq",
   "Problems": "Məsələlər",
-  "Could not update the contest problems: {0}": "Yarışın məsələlərini yeniləmək mümkün olmadı: {0}"
+  "Could not update the contest problems: {0}": "Yarışın məsələlərini yeniləmək mümkün olmadı: {0}",
+  "the contest does not show this problem yet.": "yarış bu məsələni hələ göstərmir.",
+  "Where to submit": "Hara göndərmək",
+  "Which problem is {0}?": "{0} hansı məsələdir?"
 }

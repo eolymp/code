@@ -96,5 +96,8 @@
   "{0} h {1} min": "{0} Std. {1} Min.",
   "{0} min": "{0} Min.",
   "Problems": "Aufgaben",
-  "Could not update the contest problems: {0}": "Die Aufgaben des Wettbewerbs konnten nicht aktualisiert werden: {0}"
+  "Could not update the contest problems: {0}": "Die Aufgaben des Wettbewerbs konnten nicht aktualisiert werden: {0}",
+  "the contest does not show this problem yet.": "der Wettbewerb zeigt diese Aufgabe noch nicht.",
+  "Where to submit": "Wohin einreichen",
+  "Which problem is {0}?": "Welche Aufgabe ist {0}?"
 }

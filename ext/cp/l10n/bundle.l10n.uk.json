@@ -96,5 +96,8 @@
   "{0} h {1} min": "{0} год {1} хв",
   "{0} min": "{0} хв",
   "Problems": "Задачі",
-  "Could not update the contest problems: {0}": "Не вдалося оновити задачі змагання: {0}"
+  "Could not update the contest problems: {0}": "Не вдалося оновити задачі змагання: {0}",
+  "the contest does not show this problem yet.": "змагання ще не показує цю задачу.",
+  "Where to submit": "Куди надіслати",
+  "Which problem is {0}?": "Яка це задача: {0}?"
 }

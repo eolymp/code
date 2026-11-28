@@ -45,6 +45,7 @@ function create({ judges, root, templateOf, refresh }) {
   let panel;
   let shown;
   let asked = 0;
+  let waiting;
   let opened = 0;
 
   const place = (dir, judge, id, contest) => {
@@ -125,20 +126,29 @@ function create({ judges, root, templateOf, refresh }) {
     postDetails();
   };
 
+  const bind = async (judge, dir) => {
+    const contest = ws.contestOf(dir);
+    place(dir, judge, contest.id, await judge.loadContest(contest.id, { signIn: true }));
+    refresh();
+  };
+
   const adopt = (judge) => {
     const here = root();
     const contest = here && ws.contestOf(here);
     if (!contest || contest.judge !== judge.id || !judge.loadContest) return;
+    clearTimeout(waiting);
     judge.loadContest(contest.id)
       .then((loaded) => {
         place(here, judge, contest.id, loaded);
         refresh();
+        const wait = Date.parse(loaded.startsAt) - Date.now();
+        if (!loaded.problems.length && wait > 0) waiting = setTimeout(() => adopt(judge), Math.min(wait, 2 ** 31 - 1));
       })
       .catch((err) => vscode.window.showWarningMessage(t('Could not update the contest problems: {0}', err.message)));
   };
 
   const register = (context) => {
-    context.subscriptions.push(judges.onDidRegister(adopt), vscode.window.registerWebviewViewProvider('cp.contests', {
+    context.subscriptions.push(judges.onDidRegister(adopt), { dispose: () => clearTimeout(waiting) }, vscode.window.registerWebviewViewProvider('cp.contests', {
       resolveWebviewView(v) {
         list = v;
         v.webview.options = { enableScripts: true, localResourceRoots: [vscode.Uri.file(__dirname)] };
@@ -153,7 +163,7 @@ function create({ judges, root, templateOf, refresh }) {
     }, { webviewOptions: { retainContextWhenHidden: true } }));
   };
 
-  return { register };
+  return { register, bind };
 }
 
 module.exports = { create };
