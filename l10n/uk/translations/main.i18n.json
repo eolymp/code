@@ -3482,6 +3482,49 @@
    "workspaceOpenedDetail": "Цю робочу область уже відкрито в іншому вікні. Будь ласка, спершу закрийте те вікно, а потім повторіть спробу.",
    "workspaceOpenedMessage": "Не вдається зберегти робочу область '{0}'"
   },
+  "vs/workbench/api/browser/mainThreadAuthentication": {
+   "addClientRegistrationDetails": "Додати дані реєстрації клієнта",
+   "allow": "&&Дозволити",
+   "cancel": "Скасувати",
+   "clientIdPlaceholder": "Ідентифікатор клієнта OAuth (azye39d...)",
+   "clientIdPrompt": "Введіть ідентифікатор наявного клієнта, зареєстрованого з такими URI переспрямування: http://127.0.0.1:33418, https://vscode.dev/redirect",
+   "clientIdRequired": "Потрібен ідентифікатор клієнта",
+   "clientSecretPlaceholder": "Секрет клієнта OAuth (wer32o50f...) або залиште поле порожнім",
+   "clientSecretPrompt": "(необов'язково) Введіть наявний секрет клієнта, пов'язаний з ідентифікатором клієнта '{0}', або залиште це поле порожнім",
+   "confirmLogin": "Розширення '{0}' хоче виконати вхід через {1}.",
+   "confirmRelogin": "Розширення '{0}' просить вас знову ввійти через {1}.",
+   "copyAndContinue": "Копіювати й продовжити",
+   "dcrCopyUrlsAndProceed": "Копіювати URI й продовжити",
+   "dcrFailedToCopy": "Не вдалося скопіювати URI переспрямування до буфера обміну.",
+   "dcrNotSupported": "Динамічна реєстрація клієнта не підтримується",
+   "dcrNotSupportedDetail": "Сервер авторизації '{0}' не підтримує автоматичну реєстрацію клієнта. Продовжити, указавши дані реєстрації клієнта (ідентифікатор клієнта) вручну?\n\nПримітка. Реєструючи застосунок OAuth, обов'язково додайте такі URI переспрямування:\n{1}",
+   "deviceCodeDetail": "Ваш код: {0}\n\nЩоб завершити автентифікацію, перейдіть за адресою {1} і введіть наведений вище код.",
+   "deviceCodeTitle": "Автентифікація за кодом пристрою",
+   "failedToOpenUri": "Не вдалося відкрити {0}",
+   "incorrectAccount": "Виявлено неправильний обліковий запис",
+   "incorrectAccountDetail": "Вибраний обліковий запис {0} не збігається із запитаним обліковим записом {1}.",
+   "keep": "Залишити {0}",
+   "learnMore": "Докладніше",
+   "loginWith": "Увійти через {0}",
+   "no": "Ні",
+   "xaaResourceSecretPlaceholder": "Секрет клієнта ресурсу",
+   "xaaResourceSecretPrompt": "Ресурс за адресою '{0}' використовує власний ідентифікатор клієнта '{1}'. Введіть відповідний секрет клієнта (залиште поле порожнім, якщо його немає). Значення зберігається в сховищі секретів ОС; керувати ним можна пізніше за допомогою CodeLens 'Set Client Secret' у mcp.json.",
+   "xaaResourceSecretTitle": "Потрібен секрет клієнта ресурсу",
+   "yes": "Так"
+  },
+  "vs/workbench/api/common/extHostAuthentication": {
+   "authenticatingTo": "Автентифікація в '{0}'",
+   "completeAuth": "Завершіть автентифікацію у вікні браузера, що відкрилося.",
+   "continueWith": "Ви ще не завершили автентифікацію в '{0}'. Спробувати інший спосіб? ({1})",
+   "url handler": "Обробник URL-адрес",
+   "userCanceledContinue": "Не вдається пройти автентифікацію в '{0}'? Спробувати інший спосіб? ({1})"
+  },
+  "vs/workbench/api/node/extHostAuthentication": {
+   "completeAuth": "Завершіть автентифікацію у вікні браузера, що відкрилося.",
+   "device code": "Код пристрою",
+   "loopback": "Локальний сервер",
+   "waitingForAuth": "Відкрийте [{0}]({0}) у новій вкладці та вставте одноразовий код: {1}"
+  },
   "vs/workbench/browser/actions/developerActions": {
    "excludedTelemetryContributions": "Внески телеметрії, виключені вибраним блоком",
    "excludedTelemetryStatus": "Виключено блоком телеметрії з вищим пріоритетом (значення пропущено)",
@@ -11284,6 +11327,13 @@
    "zoomReset": "Скинути",
    "zoomSettings": "Параметри"
   },
+  "vs/workbench/services/accounts/browser/defaultAccount": {
+   "signIn": "Увійти"
+  },
+  "vs/workbench/services/accounts/common/githubEnterprise": {
+   "invalidGitHubEnterpriseUri": "Неприпустимий URI екземпляра GitHub Enterprise: {0}",
+   "invalidGitHubEnterpriseUris": "URI GitHub Enterprise мають бути масивом URL-адрес екземплярів."
+  },
   "vs/workbench/services/actions/common/menusExtensionPoint": {
    "command name": "Ідентифікатор",
    "command title": "Назва",
@@ -11444,6 +11494,27 @@
   },
   "vs/workbench/services/assignment/common/assignmentService": {
    "workbench.enableExperiments": "Отримує експерименти для запуску від онлайн-служби Microsoft."
+  },
+  "vs/workbench/services/authentication/browser/authenticationExtensionsService": {
+   "accessRequest": "Надати доступ до {0} для {1}... (1)",
+   "allow": "&&Дозволити",
+   "confirmAuthenticationAccess": "Розширення '{0}' хоче отримати доступ до облікового запису {1} '{2}'.",
+   "deny": "&&Заборонити",
+   "getSessionPlateholder": "Виберіть обліковий запис, який використовуватиме '{0}', або натисніть Esc, щоб скасувати",
+   "selectAccount": "Розширення '{0}' хоче отримати доступ до облікового запису {1}",
+   "sign in": "Запит на вхід",
+   "signInRequest": "Увійдіть через {0}, щоб використовувати {1} (1)",
+   "useOtherAccount": "Увійти в інший обліковий запис"
+  },
+  "vs/workbench/services/authentication/browser/authenticationService": {
+   "authentication.authorizationServerGlobs": "Список шаблонів glob, що відповідають серверам авторизації, які підтримує цей постачальник.",
+   "authentication.authorizationServerGlobsDescription": "Список шаблонів glob, що відповідають серверам авторизації, які підтримує цей постачальник.",
+   "authentication.id": "Ідентифікатор постачальника автентифікації.",
+   "authentication.idConflict": "Ідентифікатор автентифікації '{0}' уже зареєстровано",
+   "authentication.label": "Зрозуміла для людини назва постачальника автентифікації.",
+   "authentication.missingId": "Внесок автентифікації має вказувати ідентифікатор.",
+   "authentication.missingLabel": "Внесок автентифікації має вказувати мітку.",
+   "authenticationExtensionPoint": "Додає автентифікацію"
   },
   "vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService": {
    "lifecycleVeto": "Внесені вами зміни можуть не зберегтися. Будь ласка, натисніть 'Скасувати' й повторіть спробу.",

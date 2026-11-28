@@ -3482,6 +3482,49 @@
    "workspaceOpenedDetail": "İş sahəsi artıq başqa pəncərədə açıqdır. Əvvəlcə həmin pəncərəni bağlayın və yenidən cəhd edin.",
    "workspaceOpenedMessage": "'{0}' iş sahəsini yadda saxlamaq mümkün deyil"
   },
+  "vs/workbench/api/browser/mainThreadAuthentication": {
+   "addClientRegistrationDetails": "Müştəri qeydiyyatı məlumatlarını əlavə et",
+   "allow": "&&İcazə ver",
+   "cancel": "Ləğv et",
+   "clientIdPlaceholder": "OAuth müştəri ID-si (azye39d...)",
+   "clientIdPrompt": "Bu yönləndirmə URI-ləri ilə qeydiyyatdan keçmiş mövcud müştəri ID-sini daxil edin: http://127.0.0.1:33418, https://vscode.dev/redirect",
+   "clientIdRequired": "Müştəri ID-si tələb olunur",
+   "clientSecretPlaceholder": "OAuth müştəri sirri (wer32o50f...) və ya boş saxlayın",
+   "clientSecretPrompt": "(istəyə bağlı) '{0}' müştəri ID-si ilə əlaqəli mövcud müştəri sirrini daxil edin və ya bu sahəni boş saxlayın",
+   "confirmLogin": "'{0}' genişləndirməsi {1} ilə daxil olmaq istəyir.",
+   "confirmRelogin": "'{0}' genişləndirməsi {1} ilə yenidən daxil olmağınızı istəyir.",
+   "copyAndContinue": "Kopyala və davam et",
+   "dcrCopyUrlsAndProceed": "URI-ləri kopyala və davam et",
+   "dcrFailedToCopy": "Yönləndirmə URI-lərini mübadilə buferinə kopyalamaq alınmadı.",
+   "dcrNotSupported": "Dinamik müştəri qeydiyyatı dəstəklənmir",
+   "dcrNotSupportedDetail": "'{0}' avtorizasiya serveri avtomatik müştəri qeydiyyatını dəstəkləmir. Müştəri qeydiyyatını (müştəri ID-sini) əl ilə təqdim etməklə davam etmək istəyirsiniz?\n\nQeyd: OAuth tətbiqinizi qeydiyyatdan keçirərkən bu yönləndirmə URI-lərini əlavə etməyi unutmayın:\n{1}",
+   "deviceCodeDetail": "Kodunuz: {0}\n\nAutentifikasiyanı tamamlamaq üçün {1} ünvanına keçin və yuxarıdakı kodu daxil edin.",
+   "deviceCodeTitle": "Cihaz kodu ilə autentifikasiya",
+   "failedToOpenUri": "{0} açılmadı",
+   "incorrectAccount": "Yanlış hesab aşkarlandı",
+   "incorrectAccountDetail": "Seçilmiş {0} hesabı tələb olunan {1} hesabı ilə uyğun gəlmir.",
+   "keep": "{0} saxla",
+   "learnMore": "Ətraflı məlumat",
+   "loginWith": "{0} ilə daxil ol",
+   "no": "Xeyr",
+   "xaaResourceSecretPlaceholder": "Resurs müştəri sirri",
+   "xaaResourceSecretPrompt": "'{0}' ünvanındakı resurs özünə məxsus '{1}' müştəri identifikatorundan istifadə edir. Uyğun müştəri sirrini daxil edin (yoxdursa, boş saxlayın). Dəyər əməliyyat sisteminin sirr anbarında saxlanılır; onu sonradan mcp.json faylındakı 'Set Client Secret' CodeLens ilə idarə edə bilərsiniz.",
+   "xaaResourceSecretTitle": "Resurs müştəri sirri tələb olunur",
+   "yes": "Bəli"
+  },
+  "vs/workbench/api/common/extHostAuthentication": {
+   "authenticatingTo": "'{0}' üçün autentifikasiya",
+   "completeAuth": "Açılmış brauzer pəncərəsində autentifikasiyanı tamamlayın.",
+   "continueWith": "'{0}' üçün autentifikasiyanı hələ tamamlamamısınız. Başqa üsulu sınamaq istəyirsiniz? ({1})",
+   "url handler": "URL emalçısı",
+   "userCanceledContinue": "'{0}' üçün autentifikasiyada çətinlik var? Başqa üsulu sınamaq istəyirsiniz? ({1})"
+  },
+  "vs/workbench/api/node/extHostAuthentication": {
+   "completeAuth": "Açılmış brauzer pəncərəsində autentifikasiyanı tamamlayın.",
+   "device code": "Cihaz kodu",
+   "loopback": "Lokal server",
+   "waitingForAuth": "[{0}]({0}) ünvanını yeni tabda açın və birdəfəlik kodunuzu yapışdırın: {1}"
+  },
   "vs/workbench/browser/actions/developerActions": {
    "excludedTelemetryContributions": "Seçilmiş blok tərəfindən istisna edilmiş telemetriya töhfələri",
    "excludedTelemetryStatus": "Daha yüksək prioritetli telemetriya bloku tərəfindən istisna edilib (dəyər buraxılıb)",
@@ -11284,6 +11327,13 @@
    "zoomReset": "Sıfırla",
    "zoomSettings": "Parametrlər"
   },
+  "vs/workbench/services/accounts/browser/defaultAccount": {
+   "signIn": "Daxil ol"
+  },
+  "vs/workbench/services/accounts/common/githubEnterprise": {
+   "invalidGitHubEnterpriseUri": "Yanlış GitHub Enterprise nümunəsi URI-si: {0}",
+   "invalidGitHubEnterpriseUris": "GitHub Enterprise URI-ləri nümunə URL-lərindən ibarət massiv olmalıdır."
+  },
   "vs/workbench/services/actions/common/menusExtensionPoint": {
    "command name": "ID",
    "command title": "Başlıq",
@@ -11444,6 +11494,27 @@
   },
   "vs/workbench/services/assignment/common/assignmentService": {
    "workbench.enableExperiments": "İcra ediləcək eksperimentləri Microsoft onlayn xidmətindən əldə edir."
+  },
+  "vs/workbench/services/authentication/browser/authenticationExtensionsService": {
+   "accessRequest": "{1} üçün {0} girişinə icazə ver... (1)",
+   "allow": "&&İcazə ver",
+   "confirmAuthenticationAccess": "'{0}' genişləndirməsi '{2}' {1} hesabına giriş istəyir.",
+   "deny": "&&Rədd et",
+   "getSessionPlateholder": "'{0}' üçün hesab seçin və ya ləğv etmək üçün Esc düyməsini basın",
+   "selectAccount": "'{0}' genişləndirməsi {1} hesabına giriş istəyir",
+   "sign in": "Daxil olma sorğusu",
+   "signInRequest": "{1} istifadə etmək üçün {0} ilə daxil olun (1)",
+   "useOtherAccount": "Başqa hesaba daxil ol"
+  },
+  "vs/workbench/services/authentication/browser/authenticationService": {
+   "authentication.authorizationServerGlobs": "Bu provayderin dəstəklədiyi avtorizasiya serverlərinə uyğun gələn glob şablonlarının siyahısı.",
+   "authentication.authorizationServerGlobsDescription": "Bu provayderin dəstəklədiyi avtorizasiya serverlərinə uyğun gələn glob şablonlarının siyahısı.",
+   "authentication.id": "Autentifikasiya provayderinin ID-si.",
+   "authentication.idConflict": "'{0}' autentifikasiya ID-si artıq qeydiyyatdan keçib",
+   "authentication.label": "Autentifikasiya provayderinin oxunaqlı adı.",
+   "authentication.missingId": "Autentifikasiya töhfəsində ID göstərilməlidir.",
+   "authentication.missingLabel": "Autentifikasiya töhfəsində nişan göstərilməlidir.",
+   "authenticationExtensionPoint": "Autentifikasiya təqdim edir"
   },
   "vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService": {
    "lifecycleVeto": "Etdiyiniz dəyişikliklər yadda saxlanılmaya bilər. 'Ləğv et' düyməsini basın və yenidən cəhd edin.",
