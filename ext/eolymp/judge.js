@@ -28,7 +28,7 @@ function verdictOf(item) {
 function resultOf(item) {
   const judged = item.status === 'COMPLETE';
   return {
-    index: item.index,
+    index: item.index || 0,
     verdict: verdictOf(item),
     score: item.score || 0,
     maxScore: item.cost || 0,
