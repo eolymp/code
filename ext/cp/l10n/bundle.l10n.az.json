@@ -100,5 +100,6 @@
   "Where to submit": "Hara göndərmək",
   "Which problem is {0}?": "{0} hansı məsələdir?",
   "{0} is not installed or does not take solutions.": "{0} quraşdırılmayıb və ya həll qəbul etmir.",
-  "Problems of {0}": "{0} məsələləri"
+  "Problems of {0}": "{0} məsələləri",
+  "{0} is not installed or does not offer contests.": "{0} quraşdırılmayıb və ya yarış təklif etmir."
 }

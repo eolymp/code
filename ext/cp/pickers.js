@@ -4,6 +4,7 @@ const t = vscode.l10n.t;
 
 function pickFrom(box, fill) {
   return new Promise((resolve) => {
+    box.onDidHide(() => { box.hidden = true; });
     let picked;
     box.onDidAccept(() => {
       const item = box.selectedItems[0];
@@ -62,9 +63,11 @@ function listBox(load, { title, placeholder }) {
   return pickFrom(box, () => {
     box.busy = true;
     load().then((items) => {
+      if (box.hidden) return;
       box.items = items;
       box.busy = false;
     }, (err) => {
+      if (box.hidden) return;
       box.title = t('Could not search: {0}', err.message);
       box.busy = false;
     });

@@ -17,10 +17,11 @@ function create(createProblem, refresh) {
   const submitters = () => [...judges.values()].filter((judge) => judge.createSubmission && judge.watchSubmission);
 
   const dirOf = (document) => {
-    const folder = document.uri.scheme === 'file' && ws.langOf(document.fileName) ? vscode.workspace.getWorkspaceFolder(document.uri) : undefined;
-    const dir = folder && path.dirname(document.fileName);
-    if (!dir || ws.contestOf(dir)) return undefined;
-    return path.relative(folder.uri.fsPath, dir) !== '' || ws.linkOf(dir) ? dir : undefined;
+    if (document.uri.scheme !== 'file' || !ws.langOf(document.fileName)) return undefined;
+    const dir = path.dirname(document.fileName);
+    if (ws.linkOf(dir)) return dir;
+    const folder = vscode.workspace.getWorkspaceFolder(document.uri);
+    return folder && path.relative(folder.uri.fsPath, dir) !== '' && !ws.contestOf(dir) ? dir : undefined;
   };
 
   const mark = () => {
@@ -58,6 +59,7 @@ function create(createProblem, refresh) {
   const linkTo = async (dir) => {
     const home = path.dirname(dir);
     const contest = ws.contestOf(home);
+    if (contest && !judges.get(contest.judge)) await Promise.allSettled(declared().map((extension) => extension.activate()));
     const judge = contest ? submitterOf(contest.judge) : await choose(submitters(), t('Where to submit'));
     if (!judge) return undefined;
     if (judge.signIn) await judge.signIn();
@@ -67,7 +69,7 @@ function create(createProblem, refresh) {
         .map((problem, index) => ({ label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}`, value: { problem, letter: ws.letterOf(index) } }));
       const picked = await listBox(list, { placeholder: title });
       if (!picked) return undefined;
-      const problem = await judge.loadContestProblem(contest.id, picked.problem);
+      const problem = await judge.loadContestProblem(contest.id, { ...picked.problem, url: picked.problem.url || contest.url });
       ws.saveExamples(dir, problem.tests || []);
       ws.saveLink(path.join(dir, ws.LINK), { judge: judge.id, id: String(problem.id), url: problem.url, contest: contest.id, letter: picked.letter });
     } else {

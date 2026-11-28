@@ -60,9 +60,10 @@ async function signIn({ open, pages, lang, cancelled }) {
     const { redirectUri } = await call('sso:request', json({ redirectUri: local.redirect }));
     const login = new URL(redirectUri);
     login.searchParams.set('lang', lang);
-    if (!await open(login.toString())) return undefined;
     const state = login.searchParams.get('state');
-    const code = await Promise.race([local.expect(state), cancelled]);
+    const answer = local.expect(state);
+    if (!await open(login.toString())) return undefined;
+    const code = await Promise.race([answer, cancelled]);
     if (!code) return undefined;
     return session(await call('sso:exchange', json({ code, state })));
   } finally {

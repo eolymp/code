@@ -100,5 +100,6 @@
   "Where to submit": "Куди надіслати",
   "Which problem is {0}?": "Яка це задача: {0}?",
   "{0} is not installed or does not take solutions.": "{0} не встановлено або він не приймає розв’язки.",
-  "Problems of {0}": "Задачі змагання {0}"
+  "Problems of {0}": "Задачі змагання {0}",
+  "{0} is not installed or does not offer contests.": "{0} не встановлено або він не пропонує змагань."
 }

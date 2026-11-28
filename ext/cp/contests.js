@@ -159,7 +159,7 @@ function create({ judges, root, templateOf, refresh }) {
     try {
       if (!judges.get(contest.judge)) await Promise.allSettled(judges.declared().map((extension) => extension.activate()));
       const judge = judges.get(contest.judge);
-      if (!judge || !judge.listContestProblems) throw new Error(t('{0} is not installed or does not take solutions.', contest.judge));
+      if (!judge || !judge.listContestProblems) throw new Error(t('{0} is not installed or does not offer contests.', judge ? judge.label : contest.judge));
       const list = async () => (await judge.listContestProblems(contest.id, { signIn: true }))
         .map((problem, index) => ({ label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}`, value: { problem, letter: ws.letterOf(index) } }));
       const picked = await listBox(list, { placeholder: t('Problems of {0}', contest.name) });
@@ -171,7 +171,7 @@ function create({ judges, root, templateOf, refresh }) {
       const solution = ws.solutionsIn(dir).find((file) => ws.langOf(file) === lang) || ws.solutionsIn(dir)[0];
       if (solution) await vscode.window.showTextDocument(vscode.Uri.file(solution));
     } catch (err) {
-      vscode.window.showErrorMessage(t('Could not update the contest problems: {0}', err.message));
+      if (!(err instanceof vscode.CancellationError)) vscode.window.showErrorMessage(t('Could not update the contest problems: {0}', err.message));
     }
     return true;
   };
