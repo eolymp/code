@@ -99,5 +99,8 @@
   "Could not update the contest problems: {0}": "No se pudieron actualizar los problemas del concurso: {0}",
   "the contest does not show this problem yet.": "el concurso aún no muestra este problema.",
   "Where to submit": "Dónde enviar",
-  "Which problem is {0}?": "¿Qué problema es {0}?"
+  "Which problem is {0}?": "¿Qué problema es {0}?",
+  "{0} is not installed or does not take solutions.": "{0} no está instalado o no acepta soluciones.",
+  "Which problem to add?": "¿Qué problema añadir?",
+  "Every problem of the contest already has a folder.": "Cada problema del concurso ya tiene una carpeta."
 }

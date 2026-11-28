@@ -1015,7 +1015,7 @@ function activate(context) {
   };
   const judges = judging.create(createProblem, refresh);
   const contests = contesting.create({ judges, root, templateOf: (lang) => TEMPLATES[lang], refresh });
-  const commands = { run, runTests, runTest, debug, openTest, stop, newProblem, findProblem: judges.find, submit: () => judges.submit(contests.bind), consoleRerun: () => receive({ type: tools.tested ? 'rerun' : 'single' }), consoleDebug: () => receive({ type: 'debug', only: tools.tested }), consoleEndInput: () => receive({ type: 'eof' }), consoleStop: () => receive({ type: 'stop' }), newSolution, newTest, newFile, rename, delete: remove, copy: (node, nodes) => copy(node, nodes, false), cut: (node, nodes) => copy(node, nodes, true), paste, addAsTest: keepSession };
+  const commands = { run, runTests, runTest, debug, openTest, stop, newProblem: async () => (await contests.addProblem()) || newProblem(), findProblem: judges.find, submit: judges.submit, consoleRerun: () => receive({ type: tools.tested ? 'rerun' : 'single' }), consoleDebug: () => receive({ type: 'debug', only: tools.tested }), consoleEndInput: () => receive({ type: 'eof' }), consoleStop: () => receive({ type: 'stop' }), newSolution, newTest, newFile, rename, delete: remove, copy: (node, nodes) => copy(node, nodes, false), cut: (node, nodes) => copy(node, nodes, true), paste, addAsTest: keepSession };
   context.subscriptions.push(
     vscode.debug.registerDebugAdapterTrackerFactory('*', {
       createDebugAdapterTracker(session) {

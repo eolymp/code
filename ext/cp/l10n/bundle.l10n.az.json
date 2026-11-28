@@ -99,5 +99,8 @@
   "Could not update the contest problems: {0}": "Yarışın məsələlərini yeniləmək mümkün olmadı: {0}",
   "the contest does not show this problem yet.": "yarış bu məsələni hələ göstərmir.",
   "Where to submit": "Hara göndərmək",
-  "Which problem is {0}?": "{0} hansı məsələdir?"
+  "Which problem is {0}?": "{0} hansı məsələdir?",
+  "{0} is not installed or does not take solutions.": "{0} quraşdırılmayıb və ya həll qəbul etmir.",
+  "Which problem to add?": "Hansı məsələni əlavə edək?",
+  "Every problem of the contest already has a folder.": "Yarışın hər məsələsinin artıq qovluğu var."
 }

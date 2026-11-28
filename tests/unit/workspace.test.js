@@ -67,14 +67,6 @@ test('a folder is a problem when it has a solution or a test', () => {
   assert.deepEqual(names(ws.problemsIn(dir)), ['a2', 'a10', 'b']);
 });
 
-test('a contest problem not shown yet is a problem by its link alone', () => {
-  const dir = folder({ 'a/.problem.json': '{"judge":"eolymp","contest":"c1","letter":"a"}', 'b/.problem.json': 'broken', 'c/.contest.json': '{}' });
-  assert.deepEqual(names(ws.problemsIn(dir)), ['a', 'b']);
-  assert.deepEqual(ws.placeOf(path.join(dir, 'a')), { judge: 'eolymp', contest: 'c1', letter: 'a' });
-  assert.equal(ws.linkOf(path.join(dir, 'a')), undefined);
-  assert.equal(ws.placeOf(path.join(dir, 'b')), undefined);
-});
-
 test('a contest folder is known by its link', () => {
   const dir = folder({ '.contest.json': '{"judge":"eolymp","id":"c1","name":"Round 1"}', 'other/.contest.json': '{"judge":"eolymp"}' });
   assert.equal(ws.contestOf(dir).name, 'Round 1');
@@ -108,24 +100,33 @@ test('a contest gets its own folder, found again by its link', () => {
   assert.equal(ws.contestDirOf(path.join(home, 'missing'), 'eolymp', 'c1'), undefined);
 });
 
-test('a contest is laid out as letter folders, filled in once its problems show', () => {
+test('a contest is laid out as letter folders once its problems show, and keeps them', () => {
   const dir = folder({});
   const place = (problems) => ws.placeContest(dir, { judge: 'eolymp', id: 'c1', contest: { name: 'Round', url: 'u', problems }, lang: 'cpp', template: 'BLANK' });
-  place([{}, {}]);
-  assert.deepEqual(names(ws.problemsIn(dir)), ['a', 'b']);
-  assert.equal(ws.read(path.join(dir, 'a', 'a.cpp')), 'BLANK');
+  place([]);
+  assert.deepEqual(names(ws.problemsIn(dir)), []);
   assert.equal(ws.contestOf(dir).name, 'Round');
-  fs.writeFileSync(path.join(dir, 'b', 'b.cpp'), 'mine');
-  place([{ id: 'p1', name: 'Simple Problem', tests: [{ input: '1', answer: '2' }], templates: { cpp: 'GIVEN' } }, { id: 'p2', name: 'Two', templates: { cpp: 'GIVEN' } }, { id: 'p3', name: 'Third Problem' }]);
-  assert.deepEqual(names(ws.problemsIn(dir)), ['a', 'b', 'c-third-problem']);
-  assert.equal(ws.read(path.join(dir, 'a', 'a.cpp')), 'GIVEN');
-  assert.equal(ws.read(path.join(dir, 'b', 'b.cpp')), 'mine');
-  assert.equal(ws.read(path.join(dir, 'c-third-problem', 'c-third-problem.cpp')), 'BLANK');
-  assert.deepEqual(ws.loadTests(path.join(dir, 'a')), [{ id: '1', input: '1', answer: '2' }]);
-  assert.equal(ws.linkOf(path.join(dir, 'a')).id, 'p1');
-  place([{}, {}, {}]);
-  assert.deepEqual(names(ws.problemsIn(dir)), ['a', 'b', 'c-third-problem']);
-  assert.equal(ws.linkOf(path.join(dir, 'a')).id, 'p1');
+  const p1 = { id: 'p1', name: 'Simple Problem', tests: [{ input: '1', answer: '2' }], templates: { cpp: 'GIVEN' } };
+  const p2 = { id: 'p2', name: 'Two' };
+  place([p1, p2]);
+  assert.deepEqual(names(ws.problemsIn(dir)), ['a-simple-problem', 'b-two']);
+  assert.equal(ws.read(path.join(dir, 'a-simple-problem', 'a-simple-problem.cpp')), 'GIVEN');
+  assert.equal(ws.read(path.join(dir, 'b-two', 'b-two.cpp')), 'BLANK');
+  assert.deepEqual(ws.loadTests(path.join(dir, 'a-simple-problem')), [{ id: '1', input: '1', answer: '2' }]);
+  fs.writeFileSync(path.join(dir, 'b-two', 'b-two.cpp'), 'mine');
+  place([p1, p2, { id: 'p3', name: 'Third Problem' }]);
+  assert.deepEqual(names(ws.problemsIn(dir)), ['a-simple-problem', 'b-two', 'c-third-problem']);
+  assert.equal(ws.read(path.join(dir, 'b-two', 'b-two.cpp')), 'mine');
+  assert.equal(ws.linkOf(path.join(dir, 'c-third-problem')).id, 'p3');
+});
+
+test('a single contest problem can be added, and only problems without a folder are offered', () => {
+  const dir = folder({});
+  const problems = [{ id: 'p1', name: 'One' }, { id: 'p2', name: 'Two' }];
+  const placed = ws.placeContest(dir, { judge: 'eolymp', id: 'c1', contest: { name: 'Round', url: 'u', problems }, lang: 'cpp', template: 'BLANK', only: 'p2' });
+  assert.deepEqual(names(ws.problemsIn(dir)), ['b-two']);
+  assert.equal(placed.p2, path.join(dir, 'b-two'));
+  assert.deepEqual(ws.freeProblemsOf(dir, 'c1', problems).map((item) => `${item.letter} ${item.problem.id}`), ['a p1']);
 });
 
 test('tests are loaded with their input and answer, and an edited answer is read again', () => {

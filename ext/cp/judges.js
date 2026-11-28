@@ -46,22 +46,21 @@ function create(createProblem, refresh) {
     return chosen && chosen.judge;
   };
 
-  const linkTo = async (dir, bind) => {
-    const place = ws.placeOf(dir);
+  const submitterOf = (id) => {
+    const judge = judges.get(id);
+    if (!judge || !judge.submit || !judge.watch) throw new Error(t('{0} is not installed or does not take solutions.', judge ? judge.label : id));
+    return judge;
+  };
+
+  const linkTo = async (dir) => {
     const home = path.dirname(dir);
     const contest = ws.contestOf(home);
-    const judge = judges.get((place && place.judge) || (contest && contest.judge)) || await choose(submitters(), t('Where to submit'));
-    if (!judge || !judge.submit || !judge.watch) return undefined;
+    const judge = contest ? submitterOf(contest.judge) : await choose(submitters(), t('Where to submit'));
+    if (!judge) return undefined;
     if (judge.signIn) await judge.signIn();
-    if (contest && contest.judge === judge.id && judge.loadContest) {
-      if (place && place.contest === contest.id) {
-        await bind(judge, home);
-        if (ws.linkOf(dir)) return ws.linkOf(dir);
-      }
+    if (contest && judge.loadContest) {
       const loaded = await judge.loadContest(contest.id, { signIn: true });
-      const items = loaded.problems
-        .map((problem, index) => ({ label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}`, problem, letter: ws.letterOf(index) }))
-        .filter((item) => item.problem.id !== undefined);
+      const items = ws.freeProblemsOf(home, contest.id, loaded.problems).map((item) => ({ ...item, label: `${item.letter.toUpperCase()}. ${item.problem.name || ''}` }));
       if (!items.length) throw new Error(t('the contest does not show this problem yet.'));
       const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Which problem is {0}?', path.basename(dir)) });
       if (!picked) return undefined;
@@ -71,27 +70,28 @@ function create(createProblem, refresh) {
       const found = await searchFor(judge, t('Which problem is {0}?', path.basename(dir)));
       if (!found) return undefined;
       const problem = await judge.load(found.id);
-      ws.saveExamples(dir, problem.tests);
+      ws.saveExamples(dir, problem.tests || []);
       ws.saveLink(path.join(dir, ws.LINK), { judge: judge.id, id: String(found.id), url: problem.url });
     }
     refresh();
     return ws.linkOf(dir);
   };
 
-  const submit = async (bind) => {
+  const submit = async () => {
     const editor = vscode.window.activeTextEditor;
     const dir = editor && dirOf(editor.document);
     if (!dir) return;
     const file = editor.document.fileName;
     let link = ws.linkOf(dir);
+    let judge;
     try {
-      if (!link) link = await linkTo(dir, bind);
+      if (!link) link = await linkTo(dir);
+      if (!link) return;
+      judge = submitterOf(link.judge);
     } catch (err) {
       if (!(err instanceof vscode.CancellationError)) vscode.window.showErrorMessage(t('Could not submit {0}: {1}', path.basename(file), err.message));
       return;
     }
-    const judge = link && judges.get(link.judge);
-    if (!judge || !judge.submit || !judge.watch) return;
     const problem = { id: link.id, url: link.url, contest: link.contest };
     let id;
     try {
@@ -112,7 +112,7 @@ function create(createProblem, refresh) {
       const problem = await judge.load(found.id);
       const dir = await createProblem(problem.name, problem.templates);
       if (!dir) return;
-      ws.saveExamples(dir, problem.tests);
+      ws.saveExamples(dir, problem.tests || []);
       ws.saveLink(path.join(dir, ws.LINK), { judge: judge.id, id: String(found.id), url: problem.url });
       refresh();
       mark();

@@ -99,5 +99,8 @@
   "Could not update the contest problems: {0}": "Nie udało się zaktualizować zadań zawodów: {0}",
   "the contest does not show this problem yet.": "zawody jeszcze nie pokazują tego zadania.",
   "Where to submit": "Gdzie wysłać",
-  "Which problem is {0}?": "Które zadanie to {0}?"
+  "Which problem is {0}?": "Które zadanie to {0}?",
+  "{0} is not installed or does not take solutions.": "{0} nie jest zainstalowany lub nie przyjmuje rozwiązań.",
+  "Which problem to add?": "Które zadanie dodać?",
+  "Every problem of the contest already has a folder.": "Każde zadanie zawodów ma już folder."
 }

@@ -84,7 +84,7 @@ function create(account, { get, locale, pick, examplesOf, families }) {
     const shown = contestOf(contest);
     const token = await account.token(signIn).catch(() => undefined);
     const { items = [] } = await api.get(token, `/contests/${id}/problems`, { size: 100, locale: locale() }).catch(unless(401, 403));
-    if (!items.length) return { ...shown, slug: contest.slug, problems: Array.from({ length: shown.problems || 0 }, () => ({})) };
+    if (!items.length) return { ...shown, slug: contest.slug, problems: [] };
     const problems = [];
     for (const problem of items.sort((a, b) => a.index - b.index)) {
       const base = `/contests/${id}/problems/${problem.id}`;
