@@ -9,7 +9,7 @@ function listen(pages) {
   let expected;
   const code = new Promise((resolve, reject) => {
     server = http.createServer((req, res) => {
-      const url = new URL(req.url, 'http://localhost');
+      const url = new URL(req.url, 'http://127.0.0.1');
       if (url.pathname !== '/callback' || !expected || url.searchParams.get('state') !== expected) {
         res.writeHead(404).end();
         return;
@@ -25,7 +25,7 @@ function listen(pages) {
   return new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', () => resolve({
-      redirect: `http://localhost:${server.address().port}/callback`,
+      redirect: `http://127.0.0.1:${server.address().port}/callback`,
       expect: (state) => {
         expected = state;
         return code;
