@@ -171,17 +171,12 @@ function freshDirOf(home, name) {
 function placeContest(dir, { judge, id, contest, lang, template, only }) {
   fs.mkdirSync(dir, { recursive: true });
   saveLink(path.join(dir, CONTEST), { judge, id, url: contest.url, name: contest.name });
-  const folders = list(dir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
-    .map((entry) => ({ dir: path.join(dir, entry.name), link: linkOf(path.join(dir, entry.name)) }))
-    .filter((folder) => folder.link && folder.link.judge === judge && folder.link.contest === id);
   const placed = {};
   contest.problems.forEach((problem, index) => {
     if (only !== undefined && String(problem.id) !== only) return;
     const letter = letterOf(index);
-    const kept = folders.find((folder) => folder.link.id === String(problem.id));
     const slug = shortSlugOf(problem.name || '', 20);
-    const at = kept ? kept.dir : path.join(dir, slug ? `${letter}-${slug}` : letter);
+    const at = path.join(dir, slug ? `${letter}-${slug}` : letter);
     fs.mkdirSync(at, { recursive: true });
     const solution = solutionsIn(at).find((file) => langOf(file) === lang) || path.join(at, `${path.basename(at)}.${lang}`);
     const given = (problem.templates || {})[lang];
