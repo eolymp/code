@@ -101,6 +101,5 @@
   "Where to submit": "Nereye gönderilsin",
   "Which problem is {0}?": "{0} hangi problem?",
   "{0} is not installed or does not take solutions.": "{0} yüklü değil veya çözüm kabul etmiyor.",
-  "Which problem to add?": "Hangi problem eklensin?",
-  "Every problem of the contest already has a folder.": "Yarışmanın her probleminin zaten bir klasörü var."
+  "Problems of {0}": "{0} problemleri"
 }

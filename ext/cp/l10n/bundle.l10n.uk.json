@@ -101,6 +101,5 @@
   "Where to submit": "Куди надіслати",
   "Which problem is {0}?": "Яка це задача: {0}?",
   "{0} is not installed or does not take solutions.": "{0} не встановлено або він не приймає розв’язки.",
-  "Which problem to add?": "Яку задачу додати?",
-  "Every problem of the contest already has a folder.": "Для кожної задачі змагання вже є тека."
+  "Problems of {0}": "Задачі змагання {0}"
 }

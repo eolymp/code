@@ -101,6 +101,5 @@
   "Where to submit": "Où soumettre",
   "Which problem is {0}?": "Quel problème est {0} ?",
   "{0} is not installed or does not take solutions.": "{0} n’est pas installé ou n’accepte pas de solutions.",
-  "Which problem to add?": "Quel problème ajouter ?",
-  "Every problem of the contest already has a folder.": "Chaque problème du concours a déjà un dossier."
+  "Problems of {0}": "Problèmes de {0}"
 }

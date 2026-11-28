@@ -141,7 +141,7 @@ function create({ judges, root, templateOf, refresh }) {
       .catch((err) => vscode.window.showWarningMessage(t('Could not update the contest problems: {0}', err.message)));
   };
 
-  const addProblem = async () => {
+  const findProblem = async () => {
     const here = root();
     const contest = here && ws.contestOf(here);
     const judge = contest && judges.get(contest.judge);
@@ -153,13 +153,8 @@ function create({ judges, root, templateOf, refresh }) {
       vscode.window.showErrorMessage(t('Could not update the contest problems: {0}', err.message));
       return true;
     }
-    if (!loaded.problems.length) return false;
     const items = ws.freeProblemsOf(here, contest.id, loaded.problems).map((item) => ({ ...item, label: `${item.letter.toUpperCase()}. ${item.problem.name || ''}` }));
-    if (!items.length) {
-      vscode.window.showInformationMessage(t('Every problem of the contest already has a folder.'));
-      return true;
-    }
-    const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Which problem to add?') });
+    const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Problems of {0}', loaded.name || contest.name) });
     if (!picked) return true;
     const dir = place(here, judge, contest.id, loaded, String(picked.problem.id))[picked.problem.id];
     refresh();
@@ -184,7 +179,7 @@ function create({ judges, root, templateOf, refresh }) {
     }, { webviewOptions: { retainContextWhenHidden: true } }));
   };
 
-  return { register, addProblem };
+  return { register, findProblem };
 }
 
 module.exports = { create };
