@@ -16,8 +16,10 @@ function create(createProblem, refresh) {
   const submitters = () => [...judges.values()].filter((judge) => judge.submit && judge.watch);
 
   const dirOf = (document) => {
-    const dir = document.uri.scheme === 'file' && ws.langOf(document.fileName) ? path.dirname(document.fileName) : undefined;
-    return dir && !ws.contestOf(dir) ? dir : undefined;
+    const folder = document.uri.scheme === 'file' && ws.langOf(document.fileName) ? vscode.workspace.getWorkspaceFolder(document.uri) : undefined;
+    const dir = folder && path.dirname(document.fileName);
+    if (!dir || ws.contestOf(dir)) return undefined;
+    return path.relative(folder.uri.fsPath, dir) !== '' || ws.linkOf(dir) ? dir : undefined;
   };
 
   const mark = () => {
@@ -59,7 +61,7 @@ function create(createProblem, refresh) {
     if (!judge) return undefined;
     if (judge.signIn) await judge.signIn();
     if (contest && judge.loadContest) {
-      const loaded = await judge.loadContest(contest.id, { signIn: true });
+      const loaded = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: t('Loading the contest problems…') }, () => judge.loadContest(contest.id, { signIn: true }));
       const items = loaded.problems.map((problem, index) => ({ problem, letter: ws.letterOf(index), label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}` }));
       if (!items.length) throw new Error(t('the contest does not show this problem yet.'));
       const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Which problem is {0}?', path.basename(dir)) });

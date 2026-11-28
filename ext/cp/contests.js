@@ -144,22 +144,23 @@ function create({ judges, root, templateOf, refresh }) {
   const findProblem = async () => {
     const here = root();
     const contest = here && ws.contestOf(here);
-    const judge = contest && judges.get(contest.judge);
-    if (!judge || !judge.loadContest) return false;
-    let loaded;
+    if (!contest) return false;
     try {
-      loaded = await judge.loadContest(contest.id, { signIn: true });
+      if (!judges.get(contest.judge)) await Promise.allSettled(judges.declared().map((extension) => extension.activate()));
+      const judge = judges.get(contest.judge);
+      if (!judge || !judge.loadContest) throw new Error(t('{0} is not installed or does not take solutions.', contest.judge));
+      const loaded = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: t('Loading the contest problems…') }, () => judge.loadContest(contest.id, { signIn: true }));
+      const items = loaded.problems.map((problem, index) => ({ problem, label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}` }));
+      const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Problems of {0}', loaded.name || contest.name) });
+      if (!picked) return true;
+      const dir = place(here, judge, contest.id, loaded, String(picked.problem.id))[picked.problem.id];
+      refresh();
+      const lang = vscode.workspace.getConfiguration('cp').get('language');
+      const solution = ws.solutionsIn(dir).find((file) => ws.langOf(file) === lang) || ws.solutionsIn(dir)[0];
+      if (solution) await vscode.window.showTextDocument(vscode.Uri.file(solution));
     } catch (err) {
       vscode.window.showErrorMessage(t('Could not update the contest problems: {0}', err.message));
-      return true;
     }
-    const items = loaded.problems.map((problem, index) => ({ problem, label: `${ws.letterOf(index).toUpperCase()}. ${problem.name || ''}` }));
-    const picked = await vscode.window.showQuickPick(items, { placeHolder: t('Problems of {0}', loaded.name || contest.name) });
-    if (!picked) return true;
-    const dir = place(here, judge, contest.id, loaded, String(picked.problem.id))[picked.problem.id];
-    refresh();
-    const solution = dir && ws.solutionsIn(dir)[0];
-    if (solution) await vscode.window.showTextDocument(vscode.Uri.file(solution));
     return true;
   };
 

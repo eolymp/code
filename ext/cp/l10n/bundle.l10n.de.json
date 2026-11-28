@@ -101,5 +101,6 @@
   "Where to submit": "Wohin einreichen",
   "Which problem is {0}?": "Welche Aufgabe ist {0}?",
   "{0} is not installed or does not take solutions.": "{0} ist nicht installiert oder nimmt keine Lösungen an.",
-  "Problems of {0}": "Aufgaben von {0}"
+  "Problems of {0}": "Aufgaben von {0}",
+  "Loading the contest problems…": "Die Aufgaben des Wettbewerbs werden geladen…"
 }
