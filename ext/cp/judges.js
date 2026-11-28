@@ -14,7 +14,7 @@ function create(createProblem, refresh) {
   const judges = new Map();
   const registered = new vscode.EventEmitter();
 
-  const submitters = () => [...judges.values()].filter((judge) => judge.submitSolution && judge.watchSubmission);
+  const submitters = () => [...judges.values()].filter((judge) => judge.createSubmission && judge.watchSubmission);
 
   const dirOf = (document) => {
     const folder = document.uri.scheme === 'file' && ws.langOf(document.fileName) ? vscode.workspace.getWorkspaceFolder(document.uri) : undefined;
@@ -51,7 +51,7 @@ function create(createProblem, refresh) {
 
   const submitterOf = (id) => {
     const judge = judges.get(id);
-    if (!judge || !judge.submitSolution || !judge.watchSubmission) throw new Error(t('{0} is not installed or does not take solutions.', judge ? judge.label : id));
+    if (!judge || !judge.createSubmission || !judge.watchSubmission) throw new Error(t('{0} is not installed or does not take solutions.', judge ? judge.label : id));
     return judge;
   };
 
@@ -99,7 +99,7 @@ function create(createProblem, refresh) {
     const problem = { id: link.id, url: link.url, contest: link.contest };
     let id;
     try {
-      id = await judge.submitSolution(problem, { language: ws.langOf(file), source: editor.document.getText() });
+      id = await judge.createSubmission(problem, { language: ws.langOf(file), source: editor.document.getText() });
     } catch (err) {
       if (!(err instanceof vscode.CancellationError)) vscode.window.showErrorMessage(t('Could not submit {0}: {1}', path.basename(file), err.message));
     }

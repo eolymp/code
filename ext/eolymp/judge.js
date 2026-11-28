@@ -77,7 +77,7 @@ function create(account) {
     return { name: `${problem.number} ${problem.title}`, url: problem.spaceLink, tests, templates };
   };
 
-  const submitSolution = async (problem, { language, source }) => {
+  const createSubmission = async (problem, { language, source }) => {
     const token = await account.token(true);
     const base = problem.contest ? `/contests/${problem.contest}/problems/${problem.id}` : `/problems/${problem.id}`;
     const { items = [] } = await api.get(token, `${base}/runtime`);
@@ -109,7 +109,7 @@ function create(account) {
     }
   };
 
-  return { id: 'eolymp', label: 'Eolymp', signIn: () => account.token(true), searchProblems, loadProblem, submitSolution, watchSubmission, ...contests.create(account, { get, locale, pick, examplesOf, families: Object.keys(FAMILIES) }) };
+  return { id: 'eolymp', label: 'Eolymp', signIn: () => account.token(true), searchProblems, loadProblem, createSubmission, watchSubmission, ...contests.create(account, { get, locale, pick, examplesOf, families: Object.keys(FAMILIES) }) };
 }
 
 module.exports = { create };
