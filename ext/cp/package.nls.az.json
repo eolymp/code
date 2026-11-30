@@ -36,6 +36,8 @@
   "command.findProblem": "Məsələ tap",
   "view.submission": "Göndəriş",
   "command.submit": "Göndər",
+  "command.showStatement": "Məsələnin şərtini göstər",
+  "command.showEditorial": "Həll təhlilini göstər",
   "command.openSubmission": "Brauzerdə aç",
   "command.consoleRerun": "Yenidən icra et",
   "command.consoleEndInput": "Girişi bitir",

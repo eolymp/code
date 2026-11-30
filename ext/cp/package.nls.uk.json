@@ -36,6 +36,8 @@
   "command.findProblem": "Знайти задачу",
   "view.submission": "Перевірка",
   "command.submit": "Надіслати",
+  "command.showStatement": "Показати умову",
+  "command.showEditorial": "Показати розбір",
   "command.openSubmission": "Відкрити в браузері",
   "command.consoleRerun": "Запустити знову",
   "command.consoleEndInput": "Завершити введення",

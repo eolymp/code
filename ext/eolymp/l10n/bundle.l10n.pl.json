@@ -18,5 +18,18 @@
   "Open": "Otwarte",
   "Frozen": "Zamrożone",
   "Suspended": "Zawieszone",
-  "Virtual": "Wirtualne"
+  "Virtual": "Wirtualne",
+  "Input": "Dane wejściowe",
+  "Output": "Dane wyjściowe",
+  "Interaction": "Interakcja",
+  "Scoring": "Punktacja",
+  "Note": "Uwaga",
+  "Examples": "Przykłady",
+  "Example": "Przykład",
+  "Example {0}": "Przykład {0}",
+  "This statement is only available as a PDF.": "Treść tego zadania jest dostępna tylko w formacie PDF.",
+  "Download": "Pobierz",
+  "Editorial": "Omówienie",
+  "No editorial": "Brak omówienia",
+  "This problem has no editorial in your language yet.": "To zadanie nie ma jeszcze omówienia w twoim języku."
 }

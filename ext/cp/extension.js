@@ -6,6 +6,7 @@ const runner = require('./runner');
 const judging = require('./judges');
 const submission = require('./submission');
 const contesting = require('./contests');
+const statements = require('./statement');
 const { page } = require('./page');
 const { StringDecoder } = require('string_decoder');
 const { PassThrough } = require('stream');
@@ -36,6 +37,7 @@ let provided = {};
 let building = Promise.resolve();
 let starting = false;
 let launched = 0;
+let documentsIn = () => [];
 const launches = new Map();
 
 function config() {
@@ -706,10 +708,9 @@ function testName(id) {
 }
 
 function chosen(node, nodes) {
-  if (nodes && nodes.length) return nodes;
-  if (node) return [node];
   const focused = problems.activeItem;
-  return focused && !problems.selection.includes(focused) ? [focused] : problems.selection;
+  const picked = (nodes && nodes.length && nodes) || (node && [node]) || (focused && !problems.selection.includes(focused) ? [focused] : problems.selection);
+  return picked.filter((n) => n.kind !== 'document');
 }
 
 function rename(node) {
@@ -894,6 +895,7 @@ const tree = {
     if (!node) return root() ? ws.problemsIn(root()).map((dir) => ({ kind: 'problem', dir })) : [];
     if (node.kind === 'problem') {
       return [
+        ...documentsIn(node.dir).map((doc) => ({ kind: 'document', dir: node.dir, doc })),
         ...ws.testIds(node.dir).map((id) => ({ kind: 'test', dir: node.dir, id })),
         ...ws.solutionsIn(node.dir).map((file) => ({ kind: 'solution', dir: node.dir, file })),
         ...ws.othersIn(node.dir).map((file) => ({ kind: 'file', dir: node.dir, label: path.basename(file), file })),
@@ -924,6 +926,15 @@ const tree = {
       item.description = scoreOf(node.file);
       item.command = { command: 'vscode.open', title: 'Open', arguments: [item.resourceUri] };
       item.contextValue = 'solution';
+      return item;
+    }
+    if (node.kind === 'document') {
+      const label = node.doc === 'editorial' ? t('Editorial') : t('Statement');
+      const item = new vscode.TreeItem(label);
+      item.id = `${node.dir}#doc:${node.doc}`;
+      item.iconPath = { dark: vscode.Uri.file(path.join(__dirname, `${node.doc}-dark.svg`)), light: vscode.Uri.file(path.join(__dirname, `${node.doc}-light.svg`)) };
+      item.command = { command: node.doc === 'editorial' ? 'cp.showEditorial' : 'cp.showStatement', title: label, arguments: [node] };
+      item.contextValue = 'document';
       return item;
     }
     if (node.kind === 'test') {
@@ -1016,7 +1027,16 @@ function activate(context) {
   };
   const judges = judging.create(createProblem, refresh);
   const contests = contesting.create({ judges, root, templateOf: (lang) => TEMPLATES[lang], refresh });
-  const commands = { run, runTests, runTest, debug, openTest, stop, newProblem, findProblem: async () => (await contests.findProblem()) || judges.find(), submit: judges.submit, consoleRerun: () => receive({ type: tools.tested ? 'rerun' : 'single' }), consoleDebug: () => receive({ type: 'debug', only: tools.tested }), consoleEndInput: () => receive({ type: 'eof' }), consoleStop: () => receive({ type: 'stop' }), newSolution, newTest, newFile, rename, delete: remove, copy: (node, nodes) => copy(node, nodes, false), cut: (node, nodes) => copy(node, nodes, true), paste, addAsTest: keepSession };
+  const statement = statements.create(judges, refresh);
+  documentsIn = statement.kindsIn;
+  context.subscriptions.push(statement);
+  const dirFrom = (node) => {
+    const editor = vscode.window.activeTextEditor;
+    return node && node.dir ? node.dir : editor && judges.dirOf(editor.document);
+  };
+  const showStatement = (node) => statement.show('statement', dirFrom(node));
+  const showEditorial = (node) => statement.show('editorial', dirFrom(node));
+  const commands = { run, runTests, runTest, debug, openTest, stop, newProblem, findProblem: async () => (await contests.findProblem()) || judges.find(), submit: judges.submit, showStatement, showEditorial, consoleRerun: () => receive({ type: tools.tested ? 'rerun' : 'single' }), consoleDebug: () => receive({ type: 'debug', only: tools.tested }), consoleEndInput: () => receive({ type: 'eof' }), consoleStop: () => receive({ type: 'stop' }), newSolution, newTest, newFile, rename, delete: remove, copy: (node, nodes) => copy(node, nodes, false), cut: (node, nodes) => copy(node, nodes, true), paste, addAsTest: keepSession };
   context.subscriptions.push(
     vscode.debug.registerDebugAdapterTrackerFactory('*', {
       createDebugAdapterTracker(session) {
@@ -1066,6 +1086,7 @@ function activate(context) {
     problems.onDidChangeVisibility(() => show(vscode.window.activeTextEditor)),
     vscode.window.onDidChangeActiveTextEditor((editor) => {
       judges.mark();
+      if (editor) statement.follow(judges.dirOf(editor.document));
       show(editor);
       const s = solutionIn(editor && editor.document);
       if (!s || (target && s.file === target.file)) return;

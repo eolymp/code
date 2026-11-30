@@ -205,6 +205,18 @@
         "icon": "$(cloud-upload)"
       },
       {
+        "command": "cp.showStatement",
+        "title": "%command.showStatement%",
+        "category": "Competitive Programming",
+        "icon": "$(book)"
+      },
+      {
+        "command": "cp.showEditorial",
+        "title": "%command.showEditorial%",
+        "category": "Competitive Programming",
+        "icon": "$(lightbulb)"
+      },
+      {
         "command": "cp.openSubmission",
         "title": "%command.openSubmission%",
         "category": "Competitive Programming",
@@ -267,6 +279,11 @@
           "command": "cp.submit",
           "group": "navigation@3",
           "when": "cp.submittable && (resourceLangId == cpp || resourceLangId == python)"
+        },
+        {
+          "command": "cp.showStatement",
+          "group": "navigation@4",
+          "when": "cp.readable && (resourceLangId == cpp || resourceLangId == python)"
         }
       ],
       "view/title": [
@@ -350,22 +367,22 @@
         {
           "command": "cp.rename",
           "group": "7_modification@1",
-          "when": "view == cp.problems"
+          "when": "view == cp.problems && viewItem != document"
         },
         {
           "command": "cp.delete",
           "group": "7_modification@2",
-          "when": "view == cp.problems"
+          "when": "view == cp.problems && viewItem != document"
         },
         {
           "command": "cp.cut",
           "group": "5_cutcopypaste@1",
-          "when": "view == cp.problems && viewItem != problem"
+          "when": "view == cp.problems && viewItem != problem && viewItem != document"
         },
         {
           "command": "cp.copy",
           "group": "5_cutcopypaste@2",
-          "when": "view == cp.problems"
+          "when": "view == cp.problems && viewItem != document"
         },
         {
           "command": "cp.paste",
@@ -473,6 +490,14 @@
         {
           "command": "cp.submit",
           "when": "cp.submittable"
+        },
+        {
+          "command": "cp.showStatement",
+          "when": "cp.readable"
+        },
+        {
+          "command": "cp.showEditorial",
+          "when": "cp.readable"
         },
         {
           "command": "cp.openSubmission",

@@ -36,6 +36,8 @@
   "command.findProblem": "Znajdź zadanie",
   "view.submission": "Zgłoszenie",
   "command.submit": "Wyślij",
+  "command.showStatement": "Pokaż treść zadania",
+  "command.showEditorial": "Pokaż omówienie",
   "command.openSubmission": "Otwórz w przeglądarce",
   "command.consoleRerun": "Uruchom ponownie",
   "command.consoleEndInput": "Zakończ wejście",

@@ -24,19 +24,25 @@ function create(createProblem, refresh) {
     return folder && path.relative(folder.uri.fsPath, dir) !== '' && !ws.contestOf(dir) ? dir : undefined;
   };
 
+  const readers = () => [...judges.values()].filter((judge) => judge.loadStatement);
+
   const mark = () => {
     const editor = vscode.window.activeTextEditor;
-    vscode.commands.executeCommand('setContext', 'cp.submittable', Boolean(editor && dirOf(editor.document) && submitters().length));
+    const dir = editor && dirOf(editor.document);
+    vscode.commands.executeCommand('setContext', 'cp.submittable', Boolean(dir && submitters().length));
+    vscode.commands.executeCommand('setContext', 'cp.readable', Boolean(dir && readers().length));
   };
 
   const announce = () => {
     vscode.commands.executeCommand('setContext', 'cp.hasJudges', judges.size > 0);
+    vscode.commands.executeCommand('setContext', 'cp.hasReaders', readers().length > 0);
     mark();
   };
 
   const register = (judge) => {
     judges.set(judge.id, judge);
     announce();
+    refresh();
     registered.fire(judge);
     return new vscode.Disposable(() => {
       judges.delete(judge.id);
@@ -56,11 +62,11 @@ function create(createProblem, refresh) {
     return judge;
   };
 
-  const linkTo = async (dir) => {
+  const linkTo = async (dir, { among = submitters, judgeOf = submitterOf, title: where = t('Where to submit') } = {}) => {
     const home = path.dirname(dir);
     const contest = ws.contestOf(home);
     if (contest && !judges.get(contest.judge)) await Promise.allSettled(declared().map((extension) => extension.activate()));
-    const judge = contest ? submitterOf(contest.judge) : await choose(submitters(), t('Where to submit'));
+    const judge = contest ? judgeOf(contest.judge) : await choose(among(), where);
     if (!judge) return undefined;
     if (judge.signIn) await judge.signIn();
     const title = t('Which problem is {0}?', path.basename(dir));
@@ -143,7 +149,31 @@ function create(createProblem, refresh) {
     if (found) open(judge, found);
   };
 
-  return { register, find, submit, mark, declared, onDidRegister: registered.event, all: () => [...judges.values()], get: (id) => judges.get(id) };
+  const linkIn = (dir, method) => {
+    const link = ws.linkOf(dir);
+    const judge = link && judges.get(link.judge);
+    return judge && judge[method] ? link : undefined;
+  };
+
+  const readerOf = (id, method) => {
+    const judge = judges.get(id);
+    if (!(judge && judge[method])) throw new Error(t('{0} does not show this for its problems.', judge ? judge.label : id));
+    return judge;
+  };
+
+  const readableLinkOf = async (dir, method) => {
+    const saved = ws.linkOf(dir);
+    if (saved && !judges.get(saved.judge)) await Promise.allSettled(declared().map((extension) => extension.activate()));
+    const link = saved || await linkTo(dir, {
+      among: () => readers().filter((judge) => judge[method]),
+      judgeOf: (id) => readerOf(id, method),
+      title: t('Where to look for a problem'),
+    });
+    if (link) readerOf(link.judge, method);
+    return link;
+  };
+
+  return { register, find, submit, mark, dirOf, linkIn, linkOf: readableLinkOf, declared, onDidRegister: registered.event, all: () => [...judges.values()], get: (id) => judges.get(id) };
 }
 
 module.exports = { create };
