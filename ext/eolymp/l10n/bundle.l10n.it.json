@@ -18,5 +18,18 @@
   "Open": "Aperta",
   "Frozen": "Congelata",
   "Suspended": "Sospeso",
-  "Virtual": "Virtuale"
+  "Virtual": "Virtuale",
+  "Input": "Input",
+  "Output": "Output",
+  "Interaction": "Interazione",
+  "Scoring": "Punteggio",
+  "Note": "Nota",
+  "Examples": "Esempi",
+  "Example": "Esempio",
+  "Example {0}": "Esempio {0}",
+  "This statement is only available as a PDF.": "Questo testo è disponibile solo in PDF.",
+  "Download": "Scarica",
+  "Editorial": "Editoriale",
+  "No editorial": "Nessun editoriale",
+  "This problem has no editorial in your language yet.": "Questo problema non ha ancora un editoriale nella tua lingua."
 }

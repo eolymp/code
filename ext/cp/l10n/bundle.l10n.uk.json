@@ -101,5 +101,18 @@
   "Which problem is {0}?": "Яка це задача: {0}?",
   "{0} is not installed or does not take solutions.": "{0} не встановлено або він не приймає розв’язки.",
   "Problems of {0}": "Задачі змагання {0}",
-  "{0} is not installed or does not offer contests.": "{0} не встановлено або він не пропонує змагань."
+  "{0} is not installed or does not offer contests.": "{0} не встановлено або він не пропонує змагань.",
+  "Loading the statement…": "Завантаження умови…",
+  "Could not load the statement: {0}": "Не вдалося завантажити умову: {0}",
+  "Statement": "Умова",
+  "Editorial": "Розбір",
+  "Loading the editorial…": "Завантаження розбору…",
+  "Could not load the editorial: {0}": "Не вдалося завантажити розбір: {0}",
+  "{0} does not show this for its problems.": "{0} не показує цього для своїх задач.",
+  "{0} line": "{0} рядок",
+  "{0} lines": "{0} рядка",
+  "Copy": "Копіювати",
+  "Copied": "Скопійовано",
+  "{0} lines (few)": "{0} рядки",
+  "{0} lines (many)": "{0} рядків"
 }

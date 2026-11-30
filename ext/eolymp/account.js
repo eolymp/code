@@ -115,7 +115,9 @@ async function create(context) {
   );
   offer();
 
-  return { token };
+  const onDidChange = (listener) => changed.event((e) => { if (e.added.length || e.removed.length) listener(); });
+
+  return { token, onDidChange };
 }
 
 module.exports = { create };

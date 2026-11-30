@@ -1,6 +1,7 @@
 const vscode = require('vscode');
 const api = require('./api');
 const contests = require('./contests');
+const ecm = require('./ecm');
 
 const t = vscode.l10n.t;
 const FAMILIES = { cpp: 'cpp', py: 'python' };
@@ -77,6 +78,54 @@ function create(account) {
     return { name: `${problem.number} ${problem.title}`, url: problem.spaceLink, tests, templates };
   };
 
+  const render = async (root, base) => {
+    const texts = new Map(await Promise.all([...ecm.refsOf(root, base)].map(async (url) => [url, await api.text(url)])));
+    const labels = {
+      'problem-input': t('Input'),
+      'problem-output': t('Output'),
+      'problem-interaction': t('Interaction'),
+      'problem-scoring': t('Scoring'),
+      'problem-note': t('Note'),
+      'problem-examples': t('Examples'),
+      example: t('Example'),
+      exampleOf: (index) => t('Example {0}', index),
+      seconds: (value) => new Intl.NumberFormat(vscode.env.language, { style: 'unit', unit: 'second', unitDisplay: 'long' }).format(value),
+      megabytes: (value) => new Intl.NumberFormat(vscode.env.language, { style: 'unit', unit: 'megabyte', unitDisplay: 'long' }).format(value),
+      pdfOnly: t('This statement is only available as a PDF.'),
+      download: t('Download'),
+    };
+    return ecm.toHtml(root, { labels, texts, base });
+  };
+
+  const routeOf = (problem) => (problem.contest ? `/contests/${problem.contest}/problems/${problem.id}` : `/problems/${problem.id}`);
+
+  const base = (problem, found) => (found && found.spaceLink) || problem.url || 'https://eolymp.com/';
+
+  const loadStatement = async (problem) => {
+    const { problem: found } = await get(routeOf(problem), { locale: locale(), extra: ['CONTENT_RENDER'] });
+    return { title: found.title || '', html: await render((found.content && found.content.render) || { type: 'document' }, base(problem, found)) };
+  };
+
+  const hasEditorial = async (problem) => {
+    const { editorial } = await get(`${routeOf(problem)}/editorial`, { locale: locale() }).catch((err) => {
+      if ([403, 404].includes(err.status)) return {};
+      throw err;
+    });
+    return Boolean(editorial);
+  };
+
+  const loadEditorial = async (problem) => {
+    const title = t('Editorial');
+    const { editorial } = await get(`${routeOf(problem)}/editorial`, { locale: locale(), extra: ['CONTENT_RENDER'] }).catch((err) => {
+      if ([403, 404].includes(err.status)) return {};
+      throw err;
+    });
+    const root = editorial && editorial.content && editorial.content.render;
+    if (!root || !(root.children || []).length) return { title, empty: { title: t('No editorial'), message: t('This problem has no editorial in your language yet.') } };
+    const heading = root.children[0].type === 'heading' ? '' : `<h1>${ecm.escape(title)}</h1>`;
+    return { title, html: heading + await render(root, base(problem)) };
+  };
+
   const createSubmission = async (problem, { language, source }) => {
     const token = await account.token(true);
     const base = problem.contest ? `/contests/${problem.contest}/problems/${problem.id}` : `/problems/${problem.id}`;
@@ -109,7 +158,7 @@ function create(account) {
     }
   };
 
-  return { id: 'eolymp', label: 'Eolymp', signIn: () => account.token(true), searchProblems, loadProblem, createSubmission, watchSubmission, ...contests.create(account, { get, locale, pick, examplesOf, families: Object.keys(FAMILIES) }) };
+  return { id: 'eolymp', label: 'Eolymp', signIn: () => account.token(true), onDidChangeAccount: account.onDidChange, searchProblems, loadProblem, loadStatement, hasEditorial, loadEditorial, createSubmission, watchSubmission, ...contests.create(account, { get, locale, pick, examplesOf, families: Object.keys(FAMILIES) }) };
 }
 
 module.exports = { create };

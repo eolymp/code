@@ -18,5 +18,18 @@
   "Open": "Відкрито",
   "Frozen": "Заморожено",
   "Suspended": "Зупинено",
-  "Virtual": "Віртуально"
+  "Virtual": "Віртуально",
+  "Input": "Вхідні дані",
+  "Output": "Вихідні дані",
+  "Interaction": "Взаємодія",
+  "Scoring": "Оцінювання",
+  "Note": "Примітка",
+  "Examples": "Приклади",
+  "Example": "Приклад",
+  "Example {0}": "Приклад {0}",
+  "This statement is only available as a PDF.": "Умова цієї задачі доступна лише у PDF.",
+  "Download": "Завантажити",
+  "Editorial": "Розбір",
+  "No editorial": "Немає розбору",
+  "This problem has no editorial in your language yet.": "Для цієї задачі ще немає розбору вашою мовою."
 }

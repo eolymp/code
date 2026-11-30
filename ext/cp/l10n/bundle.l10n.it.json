@@ -101,5 +101,18 @@
   "Which problem is {0}?": "Quale problema è {0}?",
   "{0} is not installed or does not take solutions.": "{0} non è installato o non accetta soluzioni.",
   "Problems of {0}": "Problemi di {0}",
-  "{0} is not installed or does not offer contests.": "{0} non è installato o non offre gare."
+  "{0} is not installed or does not offer contests.": "{0} non è installato o non offre gare.",
+  "Loading the statement…": "Caricamento del testo…",
+  "Could not load the statement: {0}": "Impossibile caricare il testo: {0}",
+  "Statement": "Testo",
+  "Editorial": "Editoriale",
+  "Loading the editorial…": "Caricamento dell'editoriale…",
+  "Could not load the editorial: {0}": "Impossibile caricare l'editoriale: {0}",
+  "{0} does not show this for its problems.": "{0} non lo mostra per i suoi problemi.",
+  "{0} line": "{0} riga",
+  "{0} lines": "{0} righe",
+  "Copy": "Copia",
+  "Copied": "Copiato",
+  "{0} lines (few)": "{0} righe",
+  "{0} lines (many)": "{0} righe"
 }

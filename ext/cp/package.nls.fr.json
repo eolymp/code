@@ -36,6 +36,8 @@
   "command.findProblem": "Rechercher un problème",
   "view.submission": "Soumission",
   "command.submit": "Soumettre",
+  "command.showStatement": "Afficher l'énoncé",
+  "command.showEditorial": "Afficher le corrigé",
   "command.openSubmission": "Ouvrir dans le navigateur",
   "command.consoleRerun": "Relancer",
   "command.consoleEndInput": "Terminer l'entrée",

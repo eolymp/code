@@ -101,5 +101,18 @@
   "Which problem is {0}?": "Które zadanie to {0}?",
   "{0} is not installed or does not take solutions.": "{0} nie jest zainstalowany lub nie przyjmuje rozwiązań.",
   "Problems of {0}": "Zadania: {0}",
-  "{0} is not installed or does not offer contests.": "{0} nie jest zainstalowany lub nie oferuje zawodów."
+  "{0} is not installed or does not offer contests.": "{0} nie jest zainstalowany lub nie oferuje zawodów.",
+  "Loading the statement…": "Wczytywanie treści zadania…",
+  "Could not load the statement: {0}": "Nie udało się wczytać treści zadania: {0}",
+  "Statement": "Treść",
+  "Editorial": "Omówienie",
+  "Loading the editorial…": "Wczytywanie omówienia…",
+  "Could not load the editorial: {0}": "Nie udało się wczytać omówienia: {0}",
+  "{0} does not show this for its problems.": "{0} nie pokazuje tego dla swoich zadań.",
+  "{0} line": "{0} wiersz",
+  "{0} lines": "{0} wiersza",
+  "Copy": "Kopiuj",
+  "Copied": "Skopiowano",
+  "{0} lines (few)": "{0} wiersze",
+  "{0} lines (many)": "{0} wierszy"
 }

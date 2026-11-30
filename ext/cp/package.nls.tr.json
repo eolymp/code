@@ -36,6 +36,8 @@
   "command.findProblem": "Problem Bul",
   "view.submission": "Gönderim",
   "command.submit": "Gönder",
+  "command.showStatement": "Problem metnini göster",
+  "command.showEditorial": "Editoryali göster",
   "command.openSubmission": "Tarayıcıda aç",
   "command.consoleRerun": "Yeniden çalıştır",
   "command.consoleEndInput": "Girdiyi bitir",

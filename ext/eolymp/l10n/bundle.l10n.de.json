@@ -18,5 +18,18 @@
   "Open": "Offen",
   "Frozen": "Eingefroren",
   "Suspended": "Ausgesetzt",
-  "Virtual": "Virtuell"
+  "Virtual": "Virtuell",
+  "Input": "Eingabe",
+  "Output": "Ausgabe",
+  "Interaction": "Interaktion",
+  "Scoring": "Bewertung",
+  "Note": "Notiz",
+  "Examples": "Beispiele",
+  "Example": "Beispiel",
+  "Example {0}": "Beispiel {0}",
+  "This statement is only available as a PDF.": "Diese Aufgabenstellung gibt es nur als PDF.",
+  "Download": "Herunterladen",
+  "Editorial": "Lösungsbesprechung",
+  "No editorial": "Keine Lösungsbesprechung",
+  "This problem has no editorial in your language yet.": "Für diese Aufgabe gibt es noch keine Lösungsbesprechung in Ihrer Sprache."
 }

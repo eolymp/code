@@ -18,5 +18,18 @@
   "Open": "Açık",
   "Frozen": "Dondurulmuş",
   "Suspended": "Askıya alındı",
-  "Virtual": "Sanal"
+  "Virtual": "Sanal",
+  "Input": "Giriş",
+  "Output": "Çıktı",
+  "Interaction": "Etkileşim",
+  "Scoring": "Puanlama",
+  "Note": "Not",
+  "Examples": "Örnekler",
+  "Example": "Örnek",
+  "Example {0}": "Örnek {0}",
+  "This statement is only available as a PDF.": "Bu problem metni yalnızca PDF olarak mevcut.",
+  "Download": "İndir",
+  "Editorial": "Editoryal",
+  "No editorial": "Editoryal yok",
+  "This problem has no editorial in your language yet.": "Bu problemin henüz sizin dilinizde bir editoryali yok."
 }

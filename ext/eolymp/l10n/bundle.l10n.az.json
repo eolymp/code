@@ -18,5 +18,18 @@
   "Open": "Açıq",
   "Frozen": "Dondurulmuş",
   "Suspended": "Dayandırıldı",
-  "Virtual": "Virtual"
+  "Virtual": "Virtual",
+  "Input": "Giriş",
+  "Output": "Çıxış",
+  "Interaction": "Qarşılıqlı əlaqə",
+  "Scoring": "Bal hesablama",
+  "Note": "Qeyd",
+  "Examples": "Nümunələr",
+  "Example": "Nümunə",
+  "Example {0}": "Nümunə {0}",
+  "This statement is only available as a PDF.": "Bu məsələnin şərti yalnız PDF formatında mövcuddur.",
+  "Download": "Yüklə",
+  "Editorial": "Həll təhlili",
+  "No editorial": "Təhlil yoxdur",
+  "This problem has no editorial in your language yet.": "Bu məsələnin hələ sizin dilinizdə təhlili yoxdur."
 }

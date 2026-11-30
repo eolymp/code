@@ -101,5 +101,18 @@
   "Which problem is {0}?": "{0} hansı məsələdir?",
   "{0} is not installed or does not take solutions.": "{0} quraşdırılmayıb və ya həll qəbul etmir.",
   "Problems of {0}": "{0} məsələləri",
-  "{0} is not installed or does not offer contests.": "{0} quraşdırılmayıb və ya yarış təklif etmir."
+  "{0} is not installed or does not offer contests.": "{0} quraşdırılmayıb və ya yarış təklif etmir.",
+  "Loading the statement…": "Məsələnin şərti yüklənir…",
+  "Could not load the statement: {0}": "Məsələnin şərtini yükləmək alınmadı: {0}",
+  "Statement": "Şərt",
+  "Editorial": "Həll təhlili",
+  "Loading the editorial…": "Həll təhlili yüklənir…",
+  "Could not load the editorial: {0}": "Həll təhlilini yükləmək alınmadı: {0}",
+  "{0} does not show this for its problems.": "{0} öz məsələləri üçün bunu göstərmir.",
+  "{0} line": "{0} sətir",
+  "{0} lines": "{0} sətir",
+  "Copy": "Kopyala",
+  "Copied": "Kopyalandı",
+  "{0} lines (few)": "{0} sətir",
+  "{0} lines (many)": "{0} sətir"
 }
