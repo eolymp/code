@@ -114,5 +114,7 @@
   "Copy": "Kopyala",
   "Copied": "Kopyalandı",
   "{0} lines (few)": "{0} sətir",
-  "{0} lines (many)": "{0} sətir"
+  "{0} lines (many)": "{0} sətir",
+  "Current": "Cari",
+  "Language of new problems": "Yeni məsələlərin dili"
 }

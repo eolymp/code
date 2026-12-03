@@ -170,8 +170,8 @@
       }));
     }
     if (step === 'language') {
-      el('title').textContent = T('Programming language');
-      el('text').textContent = T('Choose the language you will write solutions in. You can change it later.');
+      el('title').textContent = T('Default programming language');
+      el('text').textContent = T('New problems start with a solution in this language. C++ and Python are both installed, and you can use either in any problem. To change it later, run "Change Default Language" from the Command Palette.');
       const choices = make('div', 'choices');
       choices.setAttribute('role', 'radiogroup');
       for (const [id, name, hint] of LANGUAGES) {

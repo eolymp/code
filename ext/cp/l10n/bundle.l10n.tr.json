@@ -114,5 +114,7 @@
   "Copy": "Kopyala",
   "Copied": "Kopyalandı",
   "{0} lines (few)": "{0} satır",
-  "{0} lines (many)": "{0} satır"
+  "{0} lines (many)": "{0} satır",
+  "Current": "Geçerli",
+  "Language of new problems": "Yeni problemlerin dili"
 }

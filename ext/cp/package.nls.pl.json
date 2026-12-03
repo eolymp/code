@@ -42,5 +42,6 @@
   "command.consoleRerun": "Uruchom ponownie",
   "command.consoleEndInput": "Zakończ wejście",
   "view.contests": "Zawody",
-  "setting.contests": "Pokazuj widok Zawody na pasku działań."
+  "setting.contests": "Pokazuj widok Zawody na pasku działań.",
+  "command.changeLanguage": "Zmień domyślny język"
 }

@@ -108,6 +108,11 @@
         "icon": "$(debug-alt)"
       },
       {
+        "command": "cp.changeLanguage",
+        "title": "%command.changeLanguage%",
+        "category": "Competitive Programming"
+      },
+      {
         "command": "cp.newProblem",
         "title": "%command.newProblem%",
         "category": "Competitive Programming",

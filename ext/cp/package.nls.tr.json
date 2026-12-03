@@ -42,5 +42,6 @@
   "command.consoleRerun": "Yeniden çalıştır",
   "command.consoleEndInput": "Girdiyi bitir",
   "view.contests": "Yarışmalar",
-  "setting.contests": "Etkinlik çubuğunda Yarışmalar görünümünü göster."
+  "setting.contests": "Etkinlik çubuğunda Yarışmalar görünümünü göster.",
+  "command.changeLanguage": "Varsayılan Dili Değiştir"
 }

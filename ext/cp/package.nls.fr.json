@@ -42,5 +42,6 @@
   "command.consoleRerun": "Relancer",
   "command.consoleEndInput": "Terminer l'entrée",
   "view.contests": "Concours",
-  "setting.contests": "Afficher la vue Concours dans la barre d'activité."
+  "setting.contests": "Afficher la vue Concours dans la barre d'activité.",
+  "command.changeLanguage": "Changer le langage par défaut"
 }

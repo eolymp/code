@@ -607,6 +607,13 @@ async function createProblem(name, templates = {}) {
   return dir;
 }
 
+async function changeLanguage() {
+  const current = config().get('language');
+  const items = [{ label: 'C++', id: 'cpp' }, { label: 'Python', id: 'py' }].map((item) => ({ ...item, description: item.id === current ? t('Current') : undefined }));
+  const chosen = await vscode.window.showQuickPick(items, { placeHolder: t('Language of new problems') });
+  if (chosen) await config().update('language', chosen.id, vscode.ConfigurationTarget.Global);
+}
+
 async function newSolution(node) {
   const lang = config().get('language');
   const named = (value) => (ws.langOf(value) ? value : `${value}.${lang}`);
@@ -1036,7 +1043,7 @@ function activate(context) {
   };
   const showStatement = (node) => statement.show('statement', dirFrom(node));
   const showEditorial = (node) => statement.show('editorial', dirFrom(node));
-  const commands = { run, runTests, runTest, debug, openTest, stop, newProblem, findProblem: async () => (await contests.findProblem()) || judges.find(), submit: judges.submit, showStatement, showEditorial, consoleRerun: () => receive({ type: tools.tested ? 'rerun' : 'single' }), consoleDebug: () => receive({ type: 'debug', only: tools.tested }), consoleEndInput: () => receive({ type: 'eof' }), consoleStop: () => receive({ type: 'stop' }), newSolution, newTest, newFile, rename, delete: remove, copy: (node, nodes) => copy(node, nodes, false), cut: (node, nodes) => copy(node, nodes, true), paste, addAsTest: keepSession };
+  const commands = { run, runTests, runTest, debug, openTest, stop, newProblem, changeLanguage, findProblem: async () => (await contests.findProblem()) || judges.find(), submit: judges.submit, showStatement, showEditorial, consoleRerun: () => receive({ type: tools.tested ? 'rerun' : 'single' }), consoleDebug: () => receive({ type: 'debug', only: tools.tested }), consoleEndInput: () => receive({ type: 'eof' }), consoleStop: () => receive({ type: 'stop' }), newSolution, newTest, newFile, rename, delete: remove, copy: (node, nodes) => copy(node, nodes, false), cut: (node, nodes) => copy(node, nodes, true), paste, addAsTest: keepSession };
   context.subscriptions.push(
     vscode.debug.registerDebugAdapterTrackerFactory('*', {
       createDebugAdapterTracker(session) {

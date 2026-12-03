@@ -42,5 +42,6 @@
   "command.consoleRerun": "Rerun",
   "command.consoleEndInput": "End Input",
   "view.contests": "Contests",
-  "setting.contests": "Show the Contests view in the activity bar."
+  "setting.contests": "Show the Contests view in the activity bar.",
+  "command.changeLanguage": "Change Default Language"
 }

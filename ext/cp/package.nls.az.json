@@ -42,5 +42,6 @@
   "command.consoleRerun": "Yenidən icra et",
   "command.consoleEndInput": "Girişi bitir",
   "view.contests": "Yarışlar",
-  "setting.contests": "Fəaliyyət panelində «Yarışlar» görünüşünü göstər."
+  "setting.contests": "Fəaliyyət panelində «Yarışlar» görünüşünü göstər.",
+  "command.changeLanguage": "Standart dili dəyiş"
 }

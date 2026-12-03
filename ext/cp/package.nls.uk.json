@@ -42,5 +42,6 @@
   "command.consoleRerun": "Запустити знову",
   "command.consoleEndInput": "Завершити введення",
   "view.contests": "Змагання",
-  "setting.contests": "Показувати вкладку «Змагання» на панелі дій."
+  "setting.contests": "Показувати вкладку «Змагання» на панелі дій.",
+  "command.changeLanguage": "Змінити мову за замовчуванням"
 }

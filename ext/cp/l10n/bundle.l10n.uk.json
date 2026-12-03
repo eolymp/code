@@ -114,5 +114,7 @@
   "Copy": "Копіювати",
   "Copied": "Скопійовано",
   "{0} lines (few)": "{0} рядки",
-  "{0} lines (many)": "{0} рядків"
+  "{0} lines (many)": "{0} рядків",
+  "Current": "Поточна",
+  "Language of new problems": "Мова нових задач"
 }
