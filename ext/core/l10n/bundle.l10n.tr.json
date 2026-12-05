@@ -45,7 +45,7 @@
   "Welcome": "Hoş geldin",
   "Next": "İleri",
   "Back": "Geri",
-  "New problems start with a solution in this language. C++ and Python are both installed, and you can use either in any problem. To change it later, run \"Change Default Language\" from the Command Palette.": "Yeni problemler bu dilde yazılmış bir çözümle başlar. Hem C++ hem de Python kurulur, her problemde ikisinden birini kullanabilirsin. Daha sonra değiştirmek için Komut Paleti'nden \"Varsayılan Dili Değiştir\" komutunu çalıştır.",
+  "New problems start in this language. Both will be installed. Change it later with \"Change Default Language\" in the Command Palette.": "Yeni problemler bu dilde başlar. İkisi de kurulacak. Komut Paleti'ndeki \"Varsayılan Dili Değiştir\" komutuyla değiştirebilirsin.",
   "Language": "Dil",
   "Choose the language of Eolymp Code. You can change it later.": "Eolymp Code'un dilini seç. Daha sonra değiştirebilirsin.",
   "Downloading the language…": "Dil indiriliyor…",

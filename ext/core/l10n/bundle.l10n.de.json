@@ -45,7 +45,7 @@
   "Welcome": "Willkommen",
   "Next": "Weiter",
   "Back": "Zurück",
-  "New problems start with a solution in this language. C++ and Python are both installed, and you can use either in any problem. To change it later, run \"Change Default Language\" from the Command Palette.": "Neue Aufgaben beginnen mit einer Lösung in dieser Sprache. C++ und Python werden beide installiert, du kannst also in jeder Aufgabe beide verwenden. Um sie später zu ändern, führe \"Standardsprache ändern\" in der Befehlspalette aus.",
+  "New problems start in this language. Both will be installed. Change it later with \"Change Default Language\" in the Command Palette.": "Neue Aufgaben beginnen in dieser Sprache. Beide werden installiert. Ändern kannst du sie mit \"Standardsprache ändern\" in der Befehlspalette.",
   "Language": "Sprache",
   "Choose the language of Eolymp Code. You can change it later.": "Wähle die Sprache von Eolymp Code. Du kannst sie später ändern.",
   "Downloading the language…": "Sprache wird heruntergeladen…",
