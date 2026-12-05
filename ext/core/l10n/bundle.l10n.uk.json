@@ -45,7 +45,7 @@
   "Welcome": "Вітаємо",
   "Next": "Далі",
   "Back": "Назад",
-  "New problems start in this language. Both will be installed. Change it later with \"Change Default Language\" in the Command Palette.": "Нові задачі починатимуться цією мовою. Буде встановлено обидві мови. Змінити її можна командою \"Змінити мову за замовчуванням\" у палітрі команд.",
+  "New problems start in this language. Change it later with \"Change Default Language\" in the Command Palette.": "Нові задачі починатимуться цією мовою. Змінити її можна командою \"Змінити мову за замовчуванням\" у палітрі команд.",
   "Language": "Мова",
   "Choose the language of Eolymp Code. You can change it later.": "Виберіть мову Eolymp Code. Її можна змінити пізніше.",
   "Downloading the language…": "Завантаження мови…",

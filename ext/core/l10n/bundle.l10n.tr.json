@@ -45,7 +45,7 @@
   "Welcome": "Hoş geldin",
   "Next": "İleri",
   "Back": "Geri",
-  "New problems start in this language. Both will be installed. Change it later with \"Change Default Language\" in the Command Palette.": "Yeni problemler bu dilde başlar. İkisi de kurulacak. Komut Paleti'ndeki \"Varsayılan Dili Değiştir\" komutuyla değiştirebilirsin.",
+  "New problems start in this language. Change it later with \"Change Default Language\" in the Command Palette.": "Yeni problemler bu dilde başlar. Komut Paleti'ndeki \"Varsayılan Dili Değiştir\" komutuyla değiştirebilirsin.",
   "Language": "Dil",
   "Choose the language of Eolymp Code. You can change it later.": "Eolymp Code'un dilini seç. Daha sonra değiştirebilirsin.",
   "Downloading the language…": "Dil indiriliyor…",

@@ -171,7 +171,7 @@
     }
     if (step === 'language') {
       el('title').textContent = T('Default programming language');
-      el('text').textContent = T('New problems start in this language. Both will be installed. Change it later with "Change Default Language" in the Command Palette.');
+      el('text').textContent = T('New problems start in this language. Change it later with "Change Default Language" in the Command Palette.');
       const choices = make('div', 'choices');
       choices.setAttribute('role', 'radiogroup');
       for (const [id, name, hint] of LANGUAGES) {
