@@ -170,8 +170,8 @@
       }));
     }
     if (step === 'language') {
-      el('title').textContent = T('Programming language');
-      el('text').textContent = T('Choose the language you will write solutions in. You can change it later.');
+      el('title').textContent = T('Default programming language');
+      el('text').textContent = T('New problems start in this language. Change it later with "Change Default Language" in the Command Palette.');
       const choices = make('div', 'choices');
       choices.setAttribute('role', 'radiogroup');
       for (const [id, name, hint] of LANGUAGES) {
@@ -190,8 +190,8 @@
       actions.append(button(T('Back'), go('locale'), 'quiet back'), button(T('Next'), go('tools')));
     }
     if (step === 'tools') {
-      el('title').textContent = T('Install Compiler');
-      el('text').textContent = s.failed === 'tools' ? T('The compiler could not be installed.') : T('Eolymp Code will download everything it needs to run your programs.');
+      el('title').textContent = T('Install C++ and Python');
+      el('text').textContent = s.failed === 'tools' ? T('The compiler could not be installed.') : T('Eolymp Code will download the C++ compiler and Python to run your programs.');
       if (s.busy) {
         const bar = make('div', s.fraction === undefined ? 'bar unknown' : 'bar');
         const fill = make('div');

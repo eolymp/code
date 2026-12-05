@@ -114,5 +114,7 @@
   "Copy": "Copiar",
   "Copied": "Copiado",
   "{0} lines (few)": "{0} líneas",
-  "{0} lines (many)": "{0} líneas"
+  "{0} lines (many)": "{0} líneas",
+  "Current": "Actual",
+  "Language of new problems": "Lenguaje de los problemas nuevos"
 }

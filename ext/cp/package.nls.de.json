@@ -42,5 +42,6 @@
   "command.consoleRerun": "Erneut ausführen",
   "command.consoleEndInput": "Eingabe beenden",
   "view.contests": "Wettbewerbe",
-  "setting.contests": "Die Ansicht „Wettbewerbe“ in der Aktivitätsleiste anzeigen."
+  "setting.contests": "Die Ansicht „Wettbewerbe“ in der Aktivitätsleiste anzeigen.",
+  "command.changeLanguage": "Standardsprache ändern"
 }

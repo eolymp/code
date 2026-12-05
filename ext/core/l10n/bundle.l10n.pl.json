@@ -36,7 +36,7 @@
   "debugserver was not found": "nie znaleziono debugserver",
   "the extension is not installed": "rozszerzenie nie jest zainstalowane",
   "{0} MB downloaded": "Pobrano: {0} MB",
-  "Programming language": "Język programowania",
+  "Default programming language": "Domyślny język programowania",
   "The standard in competitive programming.": "Standard w programowaniu sportowym.",
   "Start": "Zacznij",
   "Try again": "Spróbuj ponownie",
@@ -45,7 +45,7 @@
   "Welcome": "Witaj",
   "Next": "Dalej",
   "Back": "Wstecz",
-  "Choose the language you will write solutions in. You can change it later.": "Wybierz język, w którym będziesz pisać rozwiązania. Możesz go zmienić później.",
+  "New problems start in this language. Change it later with \"Change Default Language\" in the Command Palette.": "Nowe zadania będą zaczynać się w tym języku. Możesz go zmienić poleceniem \"Zmień domyślny język\" w palecie poleceń.",
   "Language": "Język",
   "Choose the language of Eolymp Code. You can change it later.": "Wybierz język interfejsu Eolymp Code. Możesz go zmienić później.",
   "Downloading the language…": "Pobieranie języka…",
@@ -62,8 +62,8 @@
   "Let's see what you can do with {0}.": "Pokaż, na co Cię stać: {0}!",
   "Good to get started, easier to learn.": "Dobry na start, łatwiejszy do nauki.",
   "The compiler could not be installed.": "Nie udało się zainstalować kompilatora.",
-  "Install Compiler": "Zainstaluj kompilator",
-  "Eolymp Code will download everything it needs to run your programs.": "Eolymp Code pobierze wszystko, czego potrzeba do uruchamiania Twoich programów.",
+  "Install C++ and Python": "Zainstaluj C++ i Pythona",
+  "Eolymp Code will download the C++ compiler and Python to run your programs.": "Eolymp Code pobierze kompilator C++ i Pythona do uruchamiania Twoich programów.",
   "Search…": "Szukaj…",
   "Nothing found": "Nic nie znaleziono"
 }
