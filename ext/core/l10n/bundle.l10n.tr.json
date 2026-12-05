@@ -62,8 +62,8 @@
   "Let's see what you can do with {0}.": "Haydi, {0} ile neler yapabildiğini görelim.",
   "Good to get started, easier to learn.": "Başlamak için güzel, öğrenmesi kolay.",
   "The compiler could not be installed.": "Derleyici kurulamadı.",
-  "Install Compiler": "Derleyiciyi Kur",
-  "Eolymp Code will download everything it needs to run your programs.": "Eolymp Code, programlarını çalıştırmak için gereken her şeyi indirecek.",
+  "Install C++ and Python": "C++ ve Python'u Kur",
+  "Eolymp Code will download the C++ compiler and Python to run your programs.": "Eolymp Code, programlarını çalıştırmak için C++ derleyicisini ve Python'u indirecek.",
   "Search…": "Ara…",
   "Nothing found": "Hiçbir şey bulunamadı"
 }

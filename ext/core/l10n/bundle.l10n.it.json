@@ -62,8 +62,8 @@
   "Let's see what you can do with {0}.": "Vediamo cosa sai fare con {0}.",
   "Good to get started, easier to learn.": "Ottimo per iniziare, facile da imparare.",
   "The compiler could not be installed.": "Impossibile installare il compilatore.",
-  "Install Compiler": "Installa il compilatore",
-  "Eolymp Code will download everything it needs to run your programs.": "Eolymp Code scaricherà tutto ciò che serve per eseguire i tuoi programmi.",
+  "Install C++ and Python": "Installa C++ e Python",
+  "Eolymp Code will download the C++ compiler and Python to run your programs.": "Eolymp Code scaricherà il compilatore C++ e Python per eseguire i tuoi programmi.",
   "Search…": "Cerca…",
   "Nothing found": "Nessun risultato"
 }
