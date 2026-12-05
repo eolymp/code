@@ -45,7 +45,7 @@
   "Welcome": "Bienvenida",
   "Next": "Siguiente",
   "Back": "Atrás",
-  "New problems start with a solution in this language. C++ and Python are both installed, and you can use either in any problem. To change it later, run \"Change Default Language\" from the Command Palette.": "Los problemas nuevos empezarán con una solución en este lenguaje. Se instalan tanto C++ como Python, así que puedes usar cualquiera de los dos en cualquier problema. Para cambiarlo más adelante, ejecuta \"Cambiar lenguaje predeterminado\" desde la paleta de comandos.",
+  "New problems start in this language. Change it later with \"Change Default Language\" in the Command Palette.": "Los problemas nuevos empezarán en este lenguaje. Puedes cambiarlo con \"Cambiar lenguaje predeterminado\" en la paleta de comandos.",
   "Language": "Idioma",
   "Choose the language of Eolymp Code. You can change it later.": "Elige el idioma de Eolymp Code. Puedes cambiarlo más adelante.",
   "Downloading the language…": "Descargando el idioma…",
@@ -62,8 +62,8 @@
   "Let's see what you can do with {0}.": "Veamos qué puedes hacer con {0}.",
   "Good to get started, easier to learn.": "Bueno para empezar, más fácil de aprender.",
   "The compiler could not be installed.": "No se pudo instalar el compilador.",
-  "Install Compiler": "Instalar el compilador",
-  "Eolymp Code will download everything it needs to run your programs.": "Eolymp Code descargará todo lo necesario para ejecutar tus programas.",
+  "Install C++ and Python": "Instalar C++ y Python",
+  "Eolymp Code will download the C++ compiler and Python to run your programs.": "Eolymp Code descargará el compilador de C++ y Python para ejecutar tus programas.",
   "Search…": "Buscar…",
   "Nothing found": "No se encontró nada"
 }

@@ -45,7 +45,7 @@
   "Welcome": "Hoş geldin",
   "Next": "İleri",
   "Back": "Geri",
-  "New problems start with a solution in this language. C++ and Python are both installed, and you can use either in any problem. To change it later, run \"Change Default Language\" from the Command Palette.": "Yeni problemler bu dilde yazılmış bir çözümle başlar. Hem C++ hem de Python kurulur, her problemde ikisinden birini kullanabilirsin. Daha sonra değiştirmek için Komut Paleti'nden \"Varsayılan Dili Değiştir\" komutunu çalıştır.",
+  "New problems start in this language. Change it later with \"Change Default Language\" in the Command Palette.": "Yeni problemler bu dilde başlar. Komut Paleti'ndeki \"Varsayılan Dili Değiştir\" komutuyla değiştirebilirsin.",
   "Language": "Dil",
   "Choose the language of Eolymp Code. You can change it later.": "Eolymp Code'un dilini seç. Daha sonra değiştirebilirsin.",
   "Downloading the language…": "Dil indiriliyor…",
@@ -62,8 +62,8 @@
   "Let's see what you can do with {0}.": "Haydi, {0} ile neler yapabildiğini görelim.",
   "Good to get started, easier to learn.": "Başlamak için güzel, öğrenmesi kolay.",
   "The compiler could not be installed.": "Derleyici kurulamadı.",
-  "Install Compiler": "Derleyiciyi Kur",
-  "Eolymp Code will download everything it needs to run your programs.": "Eolymp Code, programlarını çalıştırmak için gereken her şeyi indirecek.",
+  "Install C++ and Python": "C++ ve Python'u Kur",
+  "Eolymp Code will download the C++ compiler and Python to run your programs.": "Eolymp Code, programlarını çalıştırmak için C++ derleyicisini ve Python'u indirecek.",
   "Search…": "Ara…",
   "Nothing found": "Hiçbir şey bulunamadı"
 }
