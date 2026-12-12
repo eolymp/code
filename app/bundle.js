@@ -38,7 +38,13 @@ async function main() {
     pinned += 1;
     const unpacked = path.join(cache, `${sha256}.dir`);
     fs.rmSync(unpacked, { recursive: true, force: true });
-    childProcess.execFileSync('unzip', ['-q', await fetched(url, sha256), '-d', unpacked]);
+    const vsix = await fetched(url, sha256);
+    if (process.platform === 'win32') {
+      fs.mkdirSync(unpacked);
+      childProcess.execFileSync(path.join(process.env.SystemRoot, 'System32', 'tar.exe'), ['-xf', vsix, '-C', unpacked]);
+    } else {
+      childProcess.execFileSync('unzip', ['-q', vsix, '-d', unpacked]);
+    }
     const { target: placedAt, manifest } = placed(path.join(unpacked, 'extension'));
     if (manifest.main && !['', '.js'].some((ext) => fs.existsSync(path.join(placedAt, manifest.main + ext)))) throw new Error(`${url} unpacked without ${manifest.main}`);
     fs.rmSync(unpacked, { recursive: true, force: true });
